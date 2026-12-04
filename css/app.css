@@ -600,7 +600,7 @@ body.has-timer .p-body{padding-top:72px} body.has-timer #app{padding-top:68px}
 .drow .btn{width:auto;flex:1 1 auto;min-width:0}
 .drow .btn.sm{flex:0 0 auto}
 .lvp{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--pri-soft);color:var(--pri)}
-.hid{display:none!important}
+.xhid{display:none!important}
 .links .lk.on{background:var(--pri);color:#fff}
 .dhost:empty{display:none}
 .dhost{margin-top:10px}
