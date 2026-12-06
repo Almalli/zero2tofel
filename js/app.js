@@ -2696,7 +2696,7 @@ async function askLocal(q, hist) {
     return bookAnswer(q, ctx, src);
   }
   const c = new AbortController(); const tm = setTimeout(() => c.abort(), 120000);
-  const call = async (msgs, mt, t) => { const r = await fetch(LOCAL_AI + "/v1/chat/completions", { ...LNA, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, max_tokens: mt, temperature: t }), signal: c.signal }); const j = await r.json(); return (((j.choices || [])[0] || {}).message?.content || "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/^[\s\S]*<\/think>/, "").trim(); };
+  const call = async (msgs, mt, t) => { const r = await fetch(LOCAL_AI + "/v1/chat/completions", { ...LNA, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, max_tokens: mt + 1500, temperature: t }) /* Qwen thinks first: room for its reasoning tokens */, signal: c.signal }); const j = await r.json(); return (((j.choices || [])[0] || {}).message?.content || "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/^[\s\S]*<\/think>/, "").trim(); };
   try {
     if (fix) {
       const sent = (q.match(/[A-Za-z][A-Za-z'’ ,.!?-]*[A-Za-z.!?]/g) || []).sort((x, y) => y.length - x.length)[0] || q;
