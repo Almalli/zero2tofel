@@ -221,7 +221,7 @@ function render() {
   if (!booted) return;
   if (needAuth()) return renderAuth();
   if (!S.tourOffered && r !== "welcome") { renderWelcome(); return; }
-  const map = { home: renderHome, plan: renderPlan, path: () => renderPath(a), review: renderReview, practice: renderPractice, task: () => renderTask(a), day: () => renderDay(a), grammar: renderGrammar, rule: () => renderRule(a), profile: renderProfile, words: renderWords, scores: renderScores };
+  const map = { home: renderHome, plan: renderPlan, path: () => renderPath(a), review: renderReview, practice: renderPractice, task: () => renderTask(a), listen: renderListen, day: () => renderDay(a), grammar: renderGrammar, rule: () => renderRule(a), profile: renderProfile, words: renderWords, scores: renderScores };
   try { (map[r] || renderHome)(); } catch (e) { console.error(e); app.innerHTML = `<div class="screen"><div class="card">حدث خطأ في هذه الصفحة. <a href="#home">ارجع إلى الرئيسية</a></div></div>` + nav(r); }
   window.scrollTo(0, 0);
   try { firstTip(r || "home"); } catch (e) {}
@@ -691,11 +691,12 @@ function startPlayer(o) {
   if (!o.host) document.body.style.overflow = "hidden";
   drawStep();
 }
-function closePlayer() { const el = $(".player"); if (el) el.remove(); document.body.style.overflow = ""; if (P && P.host) { const cb = P.onClose, acc = P.acc; P = null; if (cb) cb(acc); return; } P = null; render(); }
+function closePlayer() { if (typeof lsStop === "function") lsStop(); const el = $(".player"); if (el) el.remove(); document.body.style.overflow = ""; if (P && P.host) { const cb = P.onClose, acc = P.acc; P = null; if (cb) cb(acc); return; } P = null; render(); }
 function progressSave() {
   if (P.kind === "day") { const s = S.days[P.n] || (S.days[P.n] = {}); s.step = P.i; s.total = P.steps.length - 1; save(); }
 }
 function drawStep() {
+  if (typeof LSEQ !== "undefined") LSEQ++;
   let el = $(".player"); if (!el) { el = document.createElement("div"); el.className = "player" + (P.host ? " inl" : ""); (P.host || document.body).appendChild(el); }
   const s = P.steps[P.i], pct = 100 * P.i / (P.steps.length - 1);
   if (!el.firstChild) el.innerHTML = `<div class="p-top"><button class="x" id="px" aria-label="إغلاق">${ic("x")}</button><div class="ptrack"><i></i></div>${ratePill()}</div><div class="p-body" id="pb"></div><div class="p-foot" id="pf"></div>`;
@@ -886,6 +887,7 @@ const STEP = {
     else if (P.kind === "quiz") { S.quizzes[s.quiz] = Math.max(S.quizzes[s.quiz] || 0, acc); title = acc >= 70 ? "نجحت في اختبار الفصل!" : "أنهيت اختبار الفصل"; sub = acc < 70 ? `<p class="muted">راجع كلمات الفصل وقواعده، ثم أعد الاختبار.</p>` : ""; }
     else if (P.kind === "prac") { pracMark(s.prac, P.total || P.self != null ? acc : null); if (P.total || P.self != null) skillLog(({ cw: "R", dl: "R", ap: "R", cr: "L", cv: "L", an: "L", tk: "L", bas: "W", em: "W", ad: "W", lr: "S", iv: "S" })[s.prac], acc); title = "أنهيت التمرين!"; }
     else if (P.kind === "rule") { S.rules[s.rid] = Math.max(S.rules[s.rid] || 0, acc); title = "أنهيت تمارين القاعدة!"; }
+    else if (P.kind === "listen") { const lv = s.listen, prev = lsBest(lv); (S.lsb = S.lsb || {})[lv] = Math.max(prev, acc); skillLog("L", acc); const nx = lv === "easy" ? "mid" : lv === "mid" ? "hard" : null; title = acc >= PASS ? (nx && prev < PASS ? `أحسنت! فُتح الاستماع ${LVA[nx]}` : "أحسنت!") : `حصلت على ${acc}%، والمطلوب ${PASS}% لفتح الدرجة التالية`; }
     else if (P.kind === "drill") { P.acc = acc; if (P.pk) pracMark(P.pk, P.total ? acc : null); title = P.total ? (acc >= 90 ? "ممتاز! أتقنت التمرين" : acc >= 60 ? "أنهيت التمرين" : "أنهيت التمرين، والمستوى الأسهل قد يناسبك الآن") : "أنهيت التمرين"; }
     else if (P.kind === "cp") { (S.cp = S.cp || {})[s.cp] = Math.max(cpScore(s.cp) || 0, acc); const ok = acc >= PASS; title = ok ? `اجتزت نقطة تفتيش الفصل ${s.cp}!` : `حصلت على ${acc}%، والمطلوب ${PASS}%`; sub = ok ? `<p class="muted">فُتح الفصل التالي.</p>` : `<p class="muted">راجع كلمات الفصل وقاعدته من «المراجعة»، ثم أعد المحاولة. أخطاؤك محفوظة في مراجعة اليوم.</p>`; }
     else if (P.kind === "lvtest") { const ok = acc >= PASS; if (ok) (S.cert = S.cert || {})[s.lvtest] = { s: acc, d: today() }; title = ok ? "نجحت في اختبار نهاية المستوى!" : `حصلت على ${acc}%، والمطلوب ${PASS}%`; sub = ok ? `<button class="btn pri" id="cert">${ic("trophy")} شهادتك</button>` : `<p class="muted">راجع أخطاءك، ثم أعد الاختبار.</p>`; }
@@ -1203,6 +1205,7 @@ function renderPractice() {
    <div class="hero" style="--lvc:#0B1220"><div class="lbl"><span class="pill">12 مهمة</span><span>مثل الاختبار الحقيقي</span></div>
     <h2 style="margin-top:14px;font-size:20px">تدرّب على كل مهمة وحدها، متى أردت</h2>
     <div class="lbl" style="margin-top:6px">قبل أول تمرين في كل مهمة تقرأ بطاقتها: كيف تحلها، وكم دقيقة لكل خطوة.</div></div>
+   <a class="tile wide focus" href="#listen" style="--c:#12B76A;color:inherit;margin-top:12px"><span class="ib">${ic("vol")}</span><div class="t"><div style="font-weight:600">الاستماع: سهل ← متوسط ← صعب</div><span>${(() => { const b = ["easy", "mid", "hard"].map(l => (S.lsb || {})[l] || 0); return b.some(Boolean) ? `أفضل نتائجك: ${b.map(x => x + "%").join(" · ")}` : "42 تمريناً بأنواع اختبار 2026، تُصحَّح فوراً"; })()}</span></div>${ic("chev")}</a>
    ${groups}
    <a class="tile wide" href="#grammar" style="--c:#5B5BF6;color:inherit;margin-top:12px"><span class="ib">${ic("text")}</span><div class="t"><div style="font-weight:600">القواعد</div><span>31 قاعدة بتمارينها</span></div>${ic("chev")}</a></div>` + nav("practice");
 }
@@ -1531,6 +1534,106 @@ function courseResultsHTML() {
     ${Object.keys(av).length ? `<div class="sec-h" style="margin-top:12px">متوسط تمارينك (آخر 6 في كل مهارة)</div>${Object.entries(SKN).filter(([k]) => av[k] != null).map(([k, n]) => `<div class="skb"><span>${n}</span><div class="sb"><i style="width:${av[k]}%;background:${av[k] >= 80 ? "var(--ok)" : av[k] >= 60 ? "var(--warm)" : "var(--bad)"}"></i></div><b>${av[k]}%</b></div>`).join("")}` : `<p class="tiny">حلّ تمارين الدروس لترى متوسط كل مهارة هنا.</p>`}
     <div class="stat3" style="margin-top:12px"><div><b>${ex ?? "—"}${ex != null ? "%" : ""}</b><span class="tiny">متوسط كويز الخروج</span></div><div><b>${cps.filter(c => cpPassed(c.id)).length}</b><span class="tiny">نقاط تفتيش اجتزتها</span></div><div><b>${sp ? sp.wpm : "—"}</b><span class="tiny">كلمة/دقيقة قراءة</span></div></div></div>
    ${cps.length ? `<div class="sec-h">نقاط التفتيش</div><div class="card list">${cps.map(c => `<button class="it" data-cp="${c.id}"><span class="ib2" style="--c:${cpPassed(c.id) && !(S.cpSkip || {})[c.id] ? "#12B76A" : "#F79009"}">${ic("flag")}</span><span class="t"><b style="font-weight:600">الفصل ${c.id}: ${fmt(c.title)}</b><br><span class="tiny">${cpScore(c.id) != null ? `${cpScore(c.id)}%` : "تخطيتها"}${cpScore(c.id) != null && cpScore(c.id) < PASS ? " · أعد المحاولة" : ""}</span></span>${ic("chev")}</button>`).join("")}</div>` : ""}`;
+}
+
+/* ---------------- listening ladder: easy → medium → hard, all inside the site ---------------- */
+let LISTEN = null, LSEQ = 0;
+async function loadListen() { if (!LISTEN) LISTEN = await fetch("data/listening.json").then(r => r.json()); return LISTEN; }
+const LVA = { easy: "سهل", mid: "متوسط", hard: "صعب" };
+const LVC = { easy: "#12B76A", mid: "#F79009", hard: "#F04438" };
+const LSTYPE = { crs: ["اختر الرد المناسب", "Choose a Response"], conv: ["محادثات يومية", "Conversations"], ann: ["إعلانات", "Announcements"], talk: ["محاضرات أكاديمية", "Academic Talks"] };
+const LSLIM = { easy: 99, mid: 2, hard: 1 };
+const lsUrl = id => `audio/ls/${id}.mp3?v=1`;
+function playUrl(url) {
+  stopClip(); try { speechSynthesis.cancel(); } catch (e) {}
+  const a = AUD[audSlot];
+  return new Promise(res => {
+    a.src = url; a.playbackRate = 1; a._res = res; curAudio = a;
+    a.onended = () => { if (curAudio === a) curAudio = null; a._res = null; res(true); };
+    a.onerror = () => { if (curAudio === a) curAudio = null; a._res = null; res(null); };
+    const p = a.play(); if (p) p.catch(() => { if (curAudio === a) curAudio = null; a._res = null; res(null); });
+  });
+}
+async function playSeq(ids, texts, onLine) {
+  const my = ++LSEQ;
+  for (let k = 0; k < ids.length; k++) {
+    if (my !== LSEQ) return false;
+    onLine && onLine(k);
+    let r = await playUrl(lsUrl(ids[k]));
+    if (my !== LSEQ) return false;
+    if (r === null) r = await speakOneTTS(texts[k], "en");
+    if (my !== LSEQ) return false;
+    await new Promise(z => setTimeout(z, 380));
+  }
+  onLine && onLine(-1);
+  return true;
+}
+function lsStop() { LSEQ++; stopClip(); }
+function lsBox(id, lim) { return `<div class="lsbox"><button class="lsplay" id="${id}">${ic("vol")}<span>استمع</span></button><span class="tiny" id="${id}n">${lim >= 99 ? "تستطيع الإعادة متى أردت" : lim === 1 ? "مرة واحدة فقط، كما في الاختبار" : `مرتان فقط`}</span></div>`; }
+function lsBind(id, ids, texts, lim, onLine, onDone) {
+  let plays = 0, busy = false; const b = $("#" + id), n = $("#" + id + "n");
+  const go = async () => {
+    if (busy || plays >= lim) return; plays++; busy = true; b.classList.add("on");
+    if (lim < 99) n.textContent = plays >= lim ? "انتهت مرات الاستماع" : `بقيت ${lim - plays} ${lim - plays === 1 ? "مرة" : "مرات"}`;
+    const r = await playSeq(ids, texts, onLine); busy = false; if (b.isConnected) { b.classList.remove("on"); if (plays >= lim) b.disabled = true; }
+    if (r && onDone) onDone();
+  };
+  b.onclick = go; setTimeout(go, 350); return go;
+}
+Object.assign(STEP, {
+  lcr(s, pb, pf) {
+    const c = s.c, order = shuffle([0, 1, 2, 3]);
+    mcqUI(pb, pf, `<div class="kicker">اختر الرد المناسب · ${LVA[c.lv]}</div>${lsBox("lsp", LSLIM[c.lv])}<p class="small muted" style="margin:4px 0 8px">ستسمع جملة واحدة. اختر أنسب رد عليها.</p>`,
+      order.map(i => `<span class="en">${esc(c.o[i])}</span>`), order.indexOf(c.a), `${fmt(c.why)}<div class="tiny en" style="margin-top:6px;text-align:left">“${esc(c.say)}”</div>`);
+    lsBind("lsp", [c.id], [c.say], LSLIM[c.lv]);
+  },
+  lset(s, pb, pf) {
+    const x = s.set, ids = x.lines.map((_, k) => `${x.id}_${k}`), texts = x.lines.map(l => l.x);
+    pb.innerHTML = `<div class="kicker">${LSTYPE[x.t][0]} · ${LVA[x.lv]}</div><div class="q en" style="text-align:left;font-size:19px;margin:6px 0">${esc(x.title)}</div>
+      ${lsBox("lsq", LSLIM[x.lv])}<div class="lsline" id="lsl">${x.t === "conv" ? `${x.lines.length} جمل بين متحدثَين` : "متحدث واحد"} · ${x.q.length} أسئلة بعدها</div>
+      <p class="small muted">${x.lv === "hard" ? "خذ ملاحظات قصيرة: الفكرة الرئيسية، والأمثلة، وأي رقم أو سبب." : "ركّز على: من يتكلم؟ ماذا يريد؟ وما الخطوة التالية؟"}</p>
+      ${x.lv === "easy" ? `<details class="rbox"><summary>${ic("text")} النص المكتوب (للسهل فقط)</summary><div class="en rtx">${x.lines.map(l => `<p>${x.t === "conv" ? `<b>${l.v === "f" ? "W" : "M"}:</b> ` : ""}${esc(l.x)}</p>`).join("")}</div></details>` : ""}`;
+    pf.className = "p-foot"; pf.innerHTML = `<button class="btn" id="nx" disabled>إلى الأسئلة</button>`;
+    $("#nx").onclick = () => { lsStop(); next(); };
+    lsBind("lsq", ids, texts, LSLIM[x.lv], k => { const el = $("#lsl"); if (el && k >= 0 && x.t === "conv") el.textContent = `المتحدث ${x.lines[k].v === "f" ? "الأول (امرأة)" : "الثاني (رجل)"} · ${k + 1} من ${x.lines.length}`; }, () => { const b = $("#nx"); if (b) b.disabled = false; });
+    setTimeout(() => { const b = $("#nx"); if (b && b.disabled) b.disabled = false; }, 20000);
+  },
+  lq(s, pb, pf) {
+    const x = s.set, q = x.q[s.k], order = shuffle(q.o.map((_, i) => i));
+    mcqUI(pb, pf, `<div class="kicker">سؤال ${s.k + 1} من ${x.q.length} · ${esc(x.title)}</div>${x.lv === "easy" ? lsBox("lsr", 99) : ""}<div class="q en" style="text-align:left;font-size:18px">${esc(q.q)}</div>`,
+      order.map(i => `<span class="en">${esc(q.o[i])}</span>`), order.indexOf(q.a), fmt(q.why));
+    if (x.lv === "easy") { const b = $("#lsr"); b.onclick = () => playSeq(x.lines.map((_, k) => `${x.id}_${k}`), x.lines.map(l => l.x)); }
+  },
+});
+function lsSteps(lv, type) {
+  const L = LISTEN, out = [];
+  if (!type || type === "crs") shuffle(L.crs.filter(c => c.lv === lv)).slice(0, type ? 8 : 4).forEach(c => out.push({ t: "lcr", c }));
+  const sets = L.sets.filter(x => x.lv === lv && (!type ? true : x.t === type));
+  (type ? sets : shuffle(sets).slice(0, 1)).forEach(set => { out.push({ t: "lset", set }); set.q.forEach((_, k) => out.push({ t: "lq", set, k })); });
+  return out;
+}
+const lsBest = lv => ((S.lsb || {})[lv]) || 0;
+const lsOpen = lv => lv === "easy" || (lv === "mid" ? lsBest("easy") >= PASS : lsBest("mid") >= PASS) || !!(S.lsSkip || {})[lv];
+async function startListen(lv, type) {
+  await loadListen(); if (!lsOpen(lv)) return toast(`أكمل ${LVA[lv === "hard" ? "mid" : "easy"]} بنسبة ${PASS}% أولاً`);
+  const steps = lsSteps(lv, type); if (!steps.length) return toast("لا توجد تمارين هنا بعد");
+  startPlayer({ kind: "listen", lv, steps: [...steps, { t: "done", listen: lv }], graded: true });
+}
+async function renderListen() {
+  if (!LISTEN) { app.innerHTML = topbar("الاستماع") + `<div class="screen"><div class="card" style="text-align:center">يجهّز التمارين…</div></div>` + nav("practice"); await loadListen(); if (route !== "listen") return; }
+  const cnt = (lv, t) => t === "crs" ? LISTEN.crs.filter(c => c.lv === lv).length : LISTEN.sets.filter(x => x.lv === lv && x.t === t).length;
+  const card = lv => { const open = lsOpen(lv), b = lsBest(lv);
+    return `<div class="lscard ${open ? "" : "locked"}" style="--lc:${LVC[lv]}"><div class="row" style="justify-content:space-between"><b>${open ? "" : ic("lock") + " "}${LVA[lv]}</b><span class="tiny">${b ? `أفضل نتيجة ${b}%${b >= PASS ? " ✓" : ""}` : open ? "لم تبدأ بعد" : `يُفتح بعد ${PASS}% في ${LVA[lv === "hard" ? "mid" : "easy"]}`}</span></div>
+     <p class="small muted" style="margin:6px 0 10px">${{ easy: "جمل قصيرة بطيئة، وتستطيع الإعادة، والنص المكتوب متاح.", mid: "سرعة شبه عادية، ومرتان فقط للاستماع.", hard: "سرعة الاختبار، ومرة واحدة فقط، ومحاضرات أكاديمية." }[lv]}</p>
+     <button class="btn ${open ? "pri" : "sec"}" data-lsgo="${lv}" ${open ? "" : "disabled"}>${ic("play")} تمرين مختلط (${LVA[lv]})</button>
+     <div class="lsg">${Object.entries(LSTYPE).map(([t, [ar]]) => `<button data-lsgo="${lv}" data-t="${t}" ${open ? "" : "disabled"}><b>${ar}</b><span class="tiny">${cnt(lv, t)} ${t === "crs" ? "جمل" : "تمارين"}</span></button>`).join("")}</div></div>`; };
+  app.innerHTML = topbar("الاستماع") + `<div class="screen"><a href="#practice" class="back">${ic("back")} التدريب</a>
+   <div class="hero" style="--lvc:#12B76A"><div class="lbl"><span class="pill">4 أنواع مثل اختبار 2026</span></div><h2 style="margin-top:12px">الاستماع من السهل إلى الصعب</h2>
+   <div class="lbl" style="margin-top:6px">كل تمرين يُصحَّح فوراً مع شرح. ${PASS}% في درجة تفتح الدرجة التالية.</div></div>
+   ${["easy", "mid", "hard"].map(card).join("")}
+   ${!lsOpen("mid") || !lsOpen("hard") ? `<button class="linkbtn small" id="lsskip" style="margin:10px auto;display:block">أعرف مستواي: افتح كل الدرجات</button>` : ""}</div>` + nav("practice");
+  app.querySelectorAll("[data-lsgo]").forEach(b => b.onclick = () => startListen(b.dataset.lsgo, b.dataset.t));
+  if ($("#lsskip")) $("#lsskip").onclick = () => { S.lsSkip = { mid: 1, hard: 1 }; save(); renderListen(); };
 }
 
 /* ---------------- AI assistant (Claude Haiku 5.5 via Supabase Edge Function) ---------------- */

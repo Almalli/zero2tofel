@@ -1,0 +1,1387 @@
+{
+"crs": [
+{
+"id": "ce1",
+"t": "crs",
+"lv": "easy",
+"v": "m",
+"say": "Where is the library?",
+"o": [
+"It's next to the student center.",
+"Yes, I like reading.",
+"At nine o'clock.",
+"Because it's quiet."
+],
+"a": 0,
+"why": "السؤال بـ Where عن مكان، والرد الوحيد الذي يذكر مكاناً هو الأول."
+},
+{
+"id": "ce2",
+"t": "crs",
+"lv": "easy",
+"v": "f",
+"say": "What time does the class start?",
+"o": [
+"At ten thirty.",
+"In Room 12.",
+"With Professor Lee.",
+"I took it last year."
+],
+"a": 0,
+"why": "What time تسأل عن وقت: At ten thirty."
+},
+{
+"id": "ce3",
+"t": "crs",
+"lv": "easy",
+"v": "m",
+"say": "Do you have a pen I can borrow?",
+"o": [
+"Sure, here you go.",
+"I went to the bank.",
+"Yes, it's raining.",
+"My name is Sam."
+],
+"a": 0,
+"why": "طلب استعارة قلم، والرد المناسب موافقة: Sure, here you go."
+},
+{
+"id": "ce4",
+"t": "crs",
+"lv": "easy",
+"v": "f",
+"say": "How was your weekend?",
+"o": [
+"It was great, thanks.",
+"Next weekend.",
+"On Saturday morning.",
+"I'll ask him."
+],
+"a": 0,
+"why": "How was تسأل عن رأيك في شيء مضى: It was great."
+},
+{
+"id": "ce5",
+"t": "crs",
+"lv": "easy",
+"v": "m",
+"say": "Can you help me carry these boxes?",
+"o": [
+"Of course. Where do they go?",
+"I bought a new box.",
+"Yes, it was yesterday.",
+"He is my brother."
+],
+"a": 0,
+"why": "طلب مساعدة، والرد موافقة مع سؤال طبيعي عن المكان."
+},
+{
+"id": "ce6",
+"t": "crs",
+"lv": "easy",
+"v": "f",
+"say": "Which bus goes to the airport?",
+"o": [
+"The number five.",
+"It takes an hour.",
+"I like flying.",
+"Yes, please."
+],
+"a": 0,
+"why": "Which bus يسأل عن حافلة محددة. «It takes an hour» عن المدة لا عن الحافلة."
+},
+{
+"id": "ce7",
+"t": "crs",
+"lv": "easy",
+"v": "m",
+"say": "Would you like some coffee?",
+"o": [
+"No, thanks. I just had one.",
+"It's on the table.",
+"I'm from Jordan.",
+"At the café."
+],
+"a": 0,
+"why": "عرض شيء، والرد قبول أو رفض مهذب."
+},
+{
+"id": "ce8",
+"t": "crs",
+"lv": "easy",
+"v": "f",
+"say": "Who is teaching biology this term?",
+"o": [
+"Dr. Morgan is.",
+"It's very interesting.",
+"On Tuesdays.",
+"In the lab."
+],
+"a": 0,
+"why": "Who يسأل عن شخص: Dr. Morgan."
+},
+{
+"id": "cm1",
+"t": "crs",
+"lv": "mid",
+"v": "m",
+"say": "Are you coming to the study group tonight?",
+"o": [
+"I have to finish my lab report first.",
+"The group has six members.",
+"I studied last night.",
+"The weather is nice tonight."
+],
+"a": 0,
+"why": "الرد غير مباشر: لن يأتي الآن لأن عنده تقرير. في الاختبار الجديد كثير من الردود الصحيحة غير مباشرة."
+},
+{
+"id": "cm2",
+"t": "crs",
+"lv": "mid",
+"v": "f",
+"say": "Did you get the email about the schedule change?",
+"o": [
+"I haven't checked my inbox today.",
+"I'll change my schedule.",
+"Email is faster than mail.",
+"The schedule is on the wall."
+],
+"a": 0,
+"why": "الرد يعني «لا أعرف بعد»، دون أن يقول No مباشرة."
+},
+{
+"id": "cm3",
+"t": "crs",
+"lv": "mid",
+"v": "m",
+"say": "Why don't we meet after lunch instead?",
+"o": [
+"That works better for me.",
+"I had lunch already.",
+"Because I'm hungry.",
+"We met yesterday."
+],
+"a": 0,
+"why": "Why don't we اقتراح، لا سؤال عن سبب. الرد موافقة على الاقتراح."
+},
+{
+"id": "cm4",
+"t": "crs",
+"lv": "mid",
+"v": "f",
+"say": "The printer in the library isn't working again.",
+"o": [
+"You can use the one in the computer lab.",
+"I printed it yesterday.",
+"The library opens at eight.",
+"Yes, I work there on Fridays."
+],
+"a": 0,
+"why": "جملة شكوى، والرد المناسب حل بديل."
+},
+{
+"id": "cm5",
+"t": "crs",
+"lv": "mid",
+"v": "m",
+"say": "I can't find my student ID anywhere.",
+"o": [
+"Have you checked your jacket pocket?",
+"My ID number is long.",
+"Students need IDs.",
+"I found a good seat."
+],
+"a": 0,
+"why": "الرد اقتراح يساعده في البحث."
+},
+{
+"id": "cm6",
+"t": "crs",
+"lv": "mid",
+"v": "f",
+"say": "Should I submit the essay online or in person?",
+"o": [
+"Either is fine, as long as it's on time.",
+"The essay is about history.",
+"I submitted mine last week.",
+"He is very kind in person."
+],
+"a": 0,
+"why": "سؤال اختيار بين أمرين، والرد: كلاهما مقبول."
+},
+{
+"id": "cm7",
+"t": "crs",
+"lv": "mid",
+"v": "m",
+"say": "How long did it take you to finish the project?",
+"o": [
+"Most of the weekend, actually.",
+"It's due next week.",
+"It was a group project.",
+"About ten pages."
+],
+"a": 0,
+"why": "How long عن المدة. «About ten pages» فخ: طول البحث لا مدة العمل."
+},
+{
+"id": "cm8",
+"t": "crs",
+"lv": "mid",
+"v": "f",
+"say": "Is the cafeteria still serving breakfast?",
+"o": [
+"Only until ten, so you'd better hurry.",
+"I usually skip breakfast.",
+"The cafeteria is downstairs.",
+"Yes, I had eggs this morning."
+],
+"a": 0,
+"why": "الرد يجيب عن الوقت وينصحه بالإسراع."
+},
+{
+"id": "ch1",
+"t": "crs",
+"lv": "hard",
+"v": "m",
+"say": "I thought the deadline was Friday, not Wednesday.",
+"o": [
+"So did I. Let's ask the professor to confirm.",
+"Wednesday comes before Friday.",
+"I'll be free on Friday.",
+"It was a long deadline."
+],
+"a": 0,
+"why": "المتكلم متفاجئ من الموعد. الرد يوافقه ويقترح التأكد."
+},
+{
+"id": "ch2",
+"t": "crs",
+"lv": "hard",
+"v": "f",
+"say": "You've been working on that paper all day.",
+"o": [
+"I know, but I want it to be perfect.",
+"The paper is on the desk.",
+"Yes, I bought more paper.",
+"It's a daily newspaper."
+],
+"a": 0,
+"why": "الجملة تلمّح إلى «لقد تعبت». و paper هنا بحث لا ورق: فخ تكرار الكلمة."
+},
+{
+"id": "ch3",
+"t": "crs",
+"lv": "hard",
+"v": "m",
+"say": "Wasn't the lecture supposed to be recorded?",
+"o": [
+"Apparently the microphone stopped working.",
+"I recorded my own song.",
+"It was a long lecture.",
+"Yes, I'll record it tomorrow."
+],
+"a": 0,
+"why": "سؤال منفي يعبّر عن استغراب. الرد يشرح لماذا لم يُسجَّل."
+},
+{
+"id": "ch4",
+"t": "crs",
+"lv": "hard",
+"v": "f",
+"say": "I'm not sure this topic is narrow enough for a ten-page paper.",
+"o": [
+"Maybe focus on just one region instead of the whole country.",
+"Ten pages is the minimum.",
+"The topic is very interesting.",
+"I'll print ten pages."
+],
+"a": 0,
+"why": "المشكلة أن الموضوع واسع، والرد يقترح تضييقه."
+},
+{
+"id": "ch5",
+"t": "crs",
+"lv": "hard",
+"v": "m",
+"say": "Let's not wait until the night before to start studying this time.",
+"o": [
+"Agreed. How about we make a schedule today?",
+"I studied last night.",
+"The night was very long.",
+"We waited for an hour."
+],
+"a": 0,
+"why": "اقتراح بالبدء مبكراً، والرد موافقة مع خطوة عملية."
+},
+{
+"id": "ch6",
+"t": "crs",
+"lv": "hard",
+"v": "f",
+"say": "Professor Hill is known for giving surprise quizzes.",
+"o": [
+"Then I'd better review my notes every week.",
+"I love surprises.",
+"Professor Hill teaches chemistry.",
+"The quiz was surprising."
+],
+"a": 0,
+"why": "الجملة تحذير ضمني، والرد يستنتج ما يجب فعله."
+},
+{
+"id": "ch7",
+"t": "crs",
+"lv": "hard",
+"v": "m",
+"say": "Couldn't you have mentioned that the room changed?",
+"o": [
+"Sorry, I assumed you'd seen the announcement.",
+"The room is very large.",
+"I mentioned it to the room.",
+"Yes, the room was painted."
+],
+"a": 0,
+"why": "Couldn't you have تعني عتاباً، والرد اعتذار مع سبب."
+},
+{
+"id": "ch8",
+"t": "crs",
+"lv": "hard",
+"v": "f",
+"say": "If only the bookstore had more copies of the textbook.",
+"o": [
+"You could check whether the library has one on reserve.",
+"The bookstore closes at five.",
+"I have many copies of that book.",
+"The textbook is expensive."
+],
+"a": 0,
+"why": "If only تعبّر عن أمنية أو مشكلة، والرد حل بديل."
+}
+],
+"sets": [
+{
+"id": "ve1",
+"t": "conv",
+"lv": "easy",
+"title": "Borrowing a laptop",
+"lines": [
+{
+"v": "m",
+"x": "Hi, can students borrow laptops here?"
+},
+{
+"v": "f",
+"x": "Yes, you can borrow one for up to four hours."
+},
+{
+"v": "m",
+"x": "Great. What do I need?"
+},
+{
+"v": "f",
+"x": "Just your student ID card. You can pick one up at the front desk."
+},
+{
+"v": "m",
+"x": "And if I need it for longer?"
+},
+{
+"v": "f",
+"x": "You can renew it once, if no one else is waiting."
+}
+],
+"q": [
+{
+"q": "What does the student want to do?",
+"o": [
+"Borrow a laptop",
+"Buy a laptop",
+"Return a book",
+"Fix his computer"
+],
+"a": 0,
+"why": "أول سؤال له: can students borrow laptops."
+},
+{
+"q": "What does he need?",
+"o": [
+"His student ID card",
+"Some money",
+"A note from a teacher",
+"His own laptop"
+],
+"a": 0,
+"why": "Just your student ID card."
+},
+{
+"q": "When can he renew the laptop?",
+"o": [
+"If no one else is waiting",
+"At any time",
+"After four days",
+"He can never renew it"
+],
+"a": 0,
+"why": "once, if no one else is waiting."
+}
+]
+},
+{
+"id": "ve2",
+"t": "conv",
+"lv": "easy",
+"title": "Going to the gym",
+"lines": [
+{
+"v": "f",
+"x": "Are you going to the gym today?"
+},
+{
+"v": "m",
+"x": "Yes, I'm going after my last class."
+},
+{
+"v": "f",
+"x": "When does it finish?"
+},
+{
+"v": "m",
+"x": "At four. Do you want to come with me?"
+},
+{
+"v": "f",
+"x": "Sure. Let's meet at the front door at a quarter past four."
+},
+{
+"v": "m",
+"x": "Perfect. See you then."
+}
+],
+"q": [
+{
+"q": "When will they meet?",
+"o": [
+"At 4:15",
+"At 4:00",
+"After dinner",
+"At 5:15"
+],
+"a": 0,
+"why": "a quarter past four = 4:15. أما 4:00 فوقت نهاية الحصة: فخ."
+},
+{
+"q": "Where will they meet?",
+"o": [
+"At the front door",
+"In the classroom",
+"At the library",
+"In the parking lot"
+],
+"a": 0,
+"why": "Let's meet at the front door."
+},
+{
+"q": "What will they do together?",
+"o": [
+"Go to the gym",
+"Study for a test",
+"Eat lunch",
+"Go to class"
+],
+"a": 0,
+"why": "المحادثة كلها عن الذهاب إلى النادي."
+}
+]
+},
+{
+"id": "vm1",
+"t": "conv",
+"lv": "mid",
+"title": "A missed midterm",
+"lines": [
+{
+"v": "m",
+"x": "Professor Chen, I'm sorry I missed the midterm on Monday. I was sick."
+},
+{
+"v": "f",
+"x": "I'm sorry to hear that. Do you have a note from the health center?"
+},
+{
+"v": "m",
+"x": "Yes, I brought it with me."
+},
+{
+"v": "f",
+"x": "Good. In that case, you can take a make-up exam next Thursday at two."
+},
+{
+"v": "m",
+"x": "Will it cover the same chapters?"
+},
+{
+"v": "f",
+"x": "Yes, chapters one through five, but the questions will be different."
+}
+],
+"q": [
+{
+"q": "Why did the student miss the exam?",
+"o": [
+"He was sick",
+"He forgot the date",
+"He was stuck in traffic",
+"He had another exam"
+],
+"a": 0,
+"why": "I was sick."
+},
+{
+"q": "What does the professor ask for?",
+"o": [
+"A note from the health center",
+"A written apology",
+"His lecture notes",
+"A phone call"
+],
+"a": 0,
+"why": "Do you have a note from the health center?"
+},
+{
+"q": "What is true about the make-up exam?",
+"o": [
+"It covers the same chapters with different questions",
+"It has the same questions",
+"It covers only chapter five",
+"It is taken online"
+],
+"a": 0,
+"why": "chapters one through five, but the questions will be different."
+}
+]
+},
+{
+"id": "vm2",
+"t": "conv",
+"lv": "mid",
+"title": "Changing rooms",
+"lines": [
+{
+"v": "f",
+"x": "Hi, I'd like to ask about changing rooms."
+},
+{
+"v": "m",
+"x": "Sure. Is there a problem with your current room?"
+},
+{
+"v": "f",
+"x": "My roommate studies late, and I can't sleep before my morning classes."
+},
+{
+"v": "m",
+"x": "I see. Have you tried talking to her about it?"
+},
+{
+"v": "f",
+"x": "Yes, but she works during the day, so night is her only time to study."
+},
+{
+"v": "m",
+"x": "Then please fill out this form. A single room usually becomes available within two weeks."
+}
+],
+"q": [
+{
+"q": "Why does the woman want to change rooms?",
+"o": [
+"She can't sleep because her roommate studies late",
+"Her room is too small",
+"She wants to live closer to her classes",
+"Her roommate is too noisy in the morning"
+],
+"a": 0,
+"why": "My roommate studies late, and I can't sleep."
+},
+{
+"q": "Why can't the roommate study at another time?",
+"o": [
+"She works during the day",
+"She has morning classes",
+"She prefers the library",
+"She is often sick"
+],
+"a": 0,
+"why": "she works during the day."
+},
+{
+"q": "What will probably happen next?",
+"o": [
+"The woman will fill out a form",
+"The woman will talk to her roommate again",
+"The man will call the roommate",
+"The woman will move tonight"
+],
+"a": 0,
+"why": "الخطوة التالية التي طلبها الموظف: fill out this form."
+}
+]
+},
+{
+"id": "vh1",
+"t": "conv",
+"lv": "hard",
+"title": "Planning a presentation",
+"lines": [
+{
+"v": "m",
+"x": "So for our presentation, I was thinking we'd each cover two of the case studies."
+},
+{
+"v": "f",
+"x": "That could work, but the case studies aren't really equal. The second one alone needs a lot of background."
+},
+{
+"v": "m",
+"x": "Hmm, true. Maybe you could take that one, since you wrote the summary."
+},
+{
+"v": "f",
+"x": "I could, but then I'd want you to handle the data analysis section."
+},
+{
+"v": "m",
+"x": "Fair enough. I'm better with numbers anyway."
+},
+{
+"v": "f",
+"x": "Great. Let's practice together on Sunday, so the parts connect smoothly."
+}
+],
+"q": [
+{
+"q": "What is the woman's concern about the man's plan?",
+"o": [
+"The case studies would not divide the work fairly",
+"There are too many case studies",
+"The presentation is too short",
+"They should work alone"
+],
+"a": 0,
+"why": "aren't really equal: الثانية تحتاج عملاً أكثر، فالتقسيم بالتساوي غير عادل."
+},
+{
+"q": "Why does the man suggest that she take the second case study?",
+"o": [
+"She already wrote the summary",
+"It is the easiest one",
+"She asked for it",
+"He doesn't understand it"
+],
+"a": 0,
+"why": "since you wrote the summary."
+},
+{
+"q": "What can be inferred about the man?",
+"o": [
+"He is comfortable working with data",
+"He dislikes presentations",
+"He prefers to practice alone",
+"He has not read the case studies"
+],
+"a": 0,
+"why": "I'm better with numbers anyway: يرتاح للأرقام والبيانات."
+}
+]
+},
+{
+"id": "vh2",
+"t": "conv",
+"lv": "hard",
+"title": "A heavy course load",
+"lines": [
+{
+"v": "f",
+"x": "I see you want to take six courses next semester."
+},
+{
+"v": "m",
+"x": "Yes, I'd like to graduate a term early."
+},
+{
+"v": "f",
+"x": "That's ambitious. Two of those courses have heavy lab components, though."
+},
+{
+"v": "m",
+"x": "I know, but I managed five courses last semester without a problem."
+},
+{
+"v": "f",
+"x": "Five courses without labs. Labs can add ten hours a week. Why not take one of them in the summer instead?"
+},
+{
+"v": "m",
+"x": "I hadn't thought of that. That would still keep me on track to graduate early."
+}
+],
+"q": [
+{
+"q": "What is the advisor's main concern?",
+"o": [
+"The lab courses would add too much work",
+"The student's grades are too low",
+"The courses are full",
+"The student wants to graduate late"
+],
+"a": 0,
+"why": "heavy lab components... Labs can add ten hours a week."
+},
+{
+"q": "Why does the advisor mention the previous semester?",
+"o": [
+"To point out that it did not include labs",
+"To praise the student's grades",
+"To show that six courses is normal",
+"To suggest repeating a course"
+],
+"a": 0,
+"why": "Five courses without labs: تقول إن المقارنة غير عادلة."
+},
+{
+"q": "How does the student respond to the suggestion?",
+"o": [
+"He accepts it because he can still graduate early",
+"He rejects it",
+"He decides to take fewer courses forever",
+"He asks for another advisor"
+],
+"a": 0,
+"why": "I hadn't thought of that... keep me on track."
+}
+]
+},
+{
+"id": "ae1",
+"t": "ann",
+"lv": "easy",
+"title": "Cafeteria hours",
+"lines": [
+{
+"v": "f",
+"x": "Attention, students. The cafeteria will close early today, at two p.m., because of a staff meeting. It will open again tomorrow at seven a.m. Thank you."
+}
+],
+"q": [
+{
+"q": "Why will the cafeteria close early?",
+"o": [
+"Because of a staff meeting",
+"Because of a holiday",
+"Because of repairs",
+"Because it is raining"
+],
+"a": 0,
+"why": "because of a staff meeting."
+},
+{
+"q": "When will the cafeteria open again?",
+"o": [
+"Tomorrow at 7 a.m.",
+"Today at 2 p.m.",
+"Tomorrow at 2 p.m.",
+"Next week"
+],
+"a": 0,
+"why": "It will open again tomorrow at seven a.m."
+}
+]
+},
+{
+"id": "ae2",
+"t": "ann",
+"lv": "easy",
+"title": "A basketball game",
+"lines": [
+{
+"v": "m",
+"x": "Good morning. Today's basketball game is moving from the outdoor court to the sports hall because of the rain. The game still starts at five o'clock. Please bring your student ID."
+}
+],
+"q": [
+{
+"q": "Where will the game take place now?",
+"o": [
+"In the sports hall",
+"On the outdoor court",
+"In the cafeteria",
+"At another university"
+],
+"a": 0,
+"why": "moving ... to the sports hall."
+},
+{
+"q": "Why did the place change?",
+"o": [
+"Because of the rain",
+"Because of a concert",
+"Because the court is closed for repairs",
+"Because more people are coming"
+],
+"a": 0,
+"why": "because of the rain."
+},
+{
+"q": "What should students bring?",
+"o": [
+"Their student ID",
+"A ticket",
+"Sports shoes",
+"An umbrella"
+],
+"a": 0,
+"why": "Please bring your student ID."
+}
+]
+},
+{
+"id": "am1",
+"t": "ann",
+"lv": "mid",
+"title": "Internship deadline",
+"lines": [
+{
+"v": "f",
+"x": "Hello, everyone. This is a reminder that the deadline for the summer internship program has been extended. Applications are now due on March fifteenth instead of March first. If you have questions, the career center is open from nine to five on weekdays, and advisors can also review your résumé before you apply."
+}
+],
+"q": [
+{
+"q": "What is the main purpose of the announcement?",
+"o": [
+"To announce a new deadline",
+"To advertise a new job",
+"To close the career center",
+"To explain how to write a résumé"
+],
+"a": 0,
+"why": "الإعلان كله عن تمديد الموعد."
+},
+{
+"q": "When are applications due now?",
+"o": [
+"March 15",
+"March 1",
+"March 5",
+"May 15"
+],
+"a": 0,
+"why": "now due on March fifteenth instead of March first."
+},
+{
+"q": "What can advisors do?",
+"o": [
+"Review students' résumés",
+"Write applications for students",
+"Offer internships directly",
+"Extend the deadline again"
+],
+"a": 0,
+"why": "advisors can also review your résumé."
+}
+]
+},
+{
+"id": "am2",
+"t": "ann",
+"lv": "mid",
+"title": "Water shutoff",
+"lines": [
+{
+"v": "m",
+"x": "Attention, residents of North Hall. The water will be turned off tomorrow morning from eight to eleven for pipe repairs. Bottled water will be available in the main lobby. We apologize for the inconvenience, and we recommend that you shower tonight."
+}
+],
+"q": [
+{
+"q": "Why will the water be turned off?",
+"o": [
+"For pipe repairs",
+"To save water",
+"Because of cleaning",
+"Because of a fire drill"
+],
+"a": 0,
+"why": "for pipe repairs."
+},
+{
+"q": "Where can residents get water?",
+"o": [
+"In the main lobby",
+"In the cafeteria",
+"In each room",
+"At the gym"
+],
+"a": 0,
+"why": "Bottled water will be available in the main lobby."
+},
+{
+"q": "What are residents advised to do?",
+"o": [
+"Shower tonight",
+"Leave the building",
+"Buy bottled water",
+"Call the repair office"
+],
+"a": 0,
+"why": "we recommend that you shower tonight."
+}
+]
+},
+{
+"id": "ah1",
+"t": "ann",
+"lv": "hard",
+"title": "A new course section",
+"lines": [
+{
+"v": "f",
+"x": "Good afternoon. Because so many students registered for Introduction to Psychology, the department has opened a second section on Thursday evenings. Students currently on the waiting list will be moved into it automatically. However, if the Thursday time does not suit you, please contact the department office by Friday. Otherwise, your registration will be considered final."
+}
+],
+"q": [
+{
+"q": "Why was a second section opened?",
+"o": [
+"Too many students registered",
+"The professor changed",
+"The old room was too small",
+"Classes moved online"
+],
+"a": 0,
+"why": "Because so many students registered."
+},
+{
+"q": "What will happen to students on the waiting list?",
+"o": [
+"They will be moved to the new section automatically",
+"They must register again",
+"They will be dropped from the course",
+"They must choose a new course"
+],
+"a": 0,
+"why": "will be moved into it automatically."
+},
+{
+"q": "What can be inferred about a waiting-list student who does nothing?",
+"o": [
+"They will stay in the Thursday section",
+"They will lose their place",
+"They will be moved to a morning section",
+"They will need a new form"
+],
+"a": 0,
+"why": "Otherwise, your registration will be considered final: من لا يتصل يبقى في شعبة الخميس."
+}
+]
+},
+{
+"id": "ah2",
+"t": "ann",
+"lv": "hard",
+"title": "Research symposium changes",
+"lines": [
+{
+"v": "m",
+"x": "Attention, all graduate students. The research symposium next month will now include a poster session in addition to the oral presentations. Students who submitted abstracts for a talk may switch to a poster if they prefer. However, the number of talk slots is limited, so the committee may ask some presenters to switch. Final schedules will be emailed two weeks before the event."
+}
+],
+"q": [
+{
+"q": "What is new about the symposium?",
+"o": [
+"It will include a poster session",
+"It will be held online",
+"It has been canceled",
+"It will happen next week"
+],
+"a": 0,
+"why": "will now include a poster session."
+},
+{
+"q": "Why might the committee ask some presenters to switch to a poster?",
+"o": [
+"There are not enough talk slots",
+"Posters are more popular",
+"Their abstracts were late",
+"The room is closed"
+],
+"a": 0,
+"why": "the number of talk slots is limited."
+},
+{
+"q": "When will students receive the final schedule?",
+"o": [
+"Two weeks before the event",
+"Next month",
+"On the day of the event",
+"Tomorrow"
+],
+"a": 0,
+"why": "emailed two weeks before the event."
+}
+]
+},
+{
+"id": "te1",
+"t": "talk",
+"lv": "easy",
+"title": "Why leaves change color",
+"lines": [
+{
+"v": "f",
+"x": "Today let's talk about why leaves change color in autumn. Leaves are green because of chlorophyll, which helps plants make food from sunlight. In autumn, the days get shorter, and trees stop making chlorophyll. When the green disappears, we can see other colors, like yellow and orange, that were in the leaves all along."
+}
+],
+"q": [
+{
+"q": "Why are leaves green?",
+"o": [
+"Because of chlorophyll",
+"Because of the rain",
+"Because of the cold",
+"Because of the soil"
+],
+"a": 0,
+"why": "Leaves are green because of chlorophyll."
+},
+{
+"q": "What happens to trees in autumn?",
+"o": [
+"They stop making chlorophyll",
+"They make more chlorophyll",
+"They grow faster",
+"They need more sunlight"
+],
+"a": 0,
+"why": "trees stop making chlorophyll."
+},
+{
+"q": "What does the speaker say about the yellow and orange colors?",
+"o": [
+"They were in the leaves all along",
+"They come from the cold weather",
+"They appear only at night",
+"They are made by insects"
+],
+"a": 0,
+"why": "that were in the leaves all along."
+}
+]
+},
+{
+"id": "te2",
+"t": "talk",
+"lv": "easy",
+"title": "How bats find food",
+"lines": [
+{
+"v": "m",
+"x": "Let's look at how bats find food at night. Many bats use echolocation. They make very high sounds, and the sounds bounce off objects, such as insects. The bat hears the echo and knows where the insect is. This allows bats to hunt even in complete darkness."
+}
+],
+"q": [
+{
+"q": "What do bats use to find food?",
+"o": [
+"Echoes of their own sounds",
+"Their strong eyesight",
+"Their sense of smell",
+"Moonlight"
+],
+"a": 0,
+"why": "echolocation: يسمع صدى الصوت."
+},
+{
+"q": "What do the sounds bounce off?",
+"o": [
+"Objects such as insects",
+"The sky",
+"Other bats only",
+"Water"
+],
+"a": 0,
+"why": "the sounds bounce off objects, such as insects."
+},
+{
+"q": "What is the result of echolocation?",
+"o": [
+"Bats can hunt in complete darkness",
+"Bats sleep during the night",
+"Bats see colors",
+"Bats fly more slowly"
+],
+"a": 0,
+"why": "This allows bats to hunt even in complete darkness."
+}
+]
+},
+{
+"id": "tm1",
+"t": "talk",
+"lv": "mid",
+"title": "The spacing effect",
+"lines": [
+{
+"v": "f",
+"x": "In today's class, I want to introduce the spacing effect. Researchers have found that people remember information better when they study it in several short sessions spread over time, rather than in one long session. For example, three twenty-minute reviews over a week usually work better than one hour the night before a test. One explanation is that each time we return to the material, we have to work a little to recall it, and that effort strengthens memory. So when you plan your studying, how you space it matters more than the total number of hours."
+}
+],
+"q": [
+{
+"q": "What is the talk mainly about?",
+"o": [
+"Studying in short sessions spread over time",
+"Studying for many hours at night",
+"Why tests are difficult",
+"How to take good notes"
+],
+"a": 0,
+"why": "الفكرة الرئيسية: the spacing effect."
+},
+{
+"q": "Why does the professor mention three twenty-minute reviews?",
+"o": [
+"As an example of spaced studying",
+"To set a rule for the class",
+"To compare two tests",
+"To show how long a test lasts"
+],
+"a": 0,
+"why": "For example: مثال على المذاكرة الموزعة."
+},
+{
+"q": "According to the professor, why does spacing help memory?",
+"o": [
+"The effort of recalling strengthens memory",
+"It reduces the total study time to zero",
+"It makes the material easier",
+"It removes the need to review"
+],
+"a": 0,
+"why": "that effort strengthens memory."
+},
+{
+"q": "What advice does the professor give?",
+"o": [
+"Plan how to space study sessions",
+"Study only the night before",
+"Study for as many hours as possible",
+"Avoid reviewing old material"
+],
+"a": 0,
+"why": "how you space it matters more than the total number of hours."
+}
+]
+},
+{
+"id": "tm2",
+"t": "talk",
+"lv": "mid",
+"title": "Cities and rivers",
+"lines": [
+{
+"v": "m",
+"x": "Let's discuss why so many cities were built near rivers. Historically, rivers provided fresh water for drinking and farming. They were also natural highways. Before railroads, moving goods by boat was often faster and cheaper than moving them over land. That's why many early trading centers grew where rivers met or where they reached the sea. Today, rivers are still important, but cities also face risks from them, especially flooding."
+}
+],
+"q": [
+{
+"q": "What is the main topic?",
+"o": [
+"Why cities developed near rivers",
+"How railroads were built",
+"How to prevent floods",
+"The history of farming"
+],
+"a": 0,
+"why": "Let's discuss why so many cities were built near rivers."
+},
+{
+"q": "Why does the professor call rivers natural highways?",
+"o": [
+"Goods could be moved easily by boat",
+"Roads were built beside them",
+"They were very straight",
+"People walked along them"
+],
+"a": 0,
+"why": "moving goods by boat was faster and cheaper."
+},
+{
+"q": "Where did many early trading centers grow?",
+"o": [
+"Where rivers met or reached the sea",
+"In the mountains",
+"Far from water",
+"Near railroads"
+],
+"a": 0,
+"why": "where rivers met or where they reached the sea."
+},
+{
+"q": "What risk does the professor mention?",
+"o": [
+"Flooding",
+"Drought",
+"Pollution from boats",
+"Earthquakes"
+],
+"a": 0,
+"why": "especially flooding."
+}
+]
+},
+{
+"id": "th1",
+"t": "talk",
+"lv": "hard",
+"title": "Anchoring in pricing",
+"lines": [
+{
+"v": "f",
+"x": "Today I want to look at a concept from behavioral economics called anchoring. When people estimate a value, they're often influenced by the first number they see, even when that number is irrelevant. Retailers use this deliberately. Imagine a jacket labeled 'originally three hundred dollars, now one hundred fifty.' The original price acts as an anchor, so one hundred fifty feels like a bargain, whether or not the jacket was ever really sold at three hundred. Interestingly, anchoring affects experts too. In some studies, experienced professionals gave different estimates depending on an arbitrary starting figure. So the lesson for managers is not only to use anchors carefully, but also to recognize when their own decisions are being shaped by them."
+}
+],
+"q": [
+{
+"q": "What is the lecture mainly about?",
+"o": [
+"How a first number influences people's estimates",
+"How to set the lowest price",
+"Why experts are always accurate",
+"How jackets are manufactured"
+],
+"a": 0,
+"why": "الفكرة: anchoring تأثير الرقم الأول."
+},
+{
+"q": "Why does the professor mention the jacket?",
+"o": [
+"To illustrate how retailers use anchors",
+"To compare two stores",
+"To explain manufacturing costs",
+"To show that discounts are illegal"
+],
+"a": 0,
+"why": "Imagine a jacket: مثال على استخدام المتاجر للمرساة."
+},
+{
+"q": "What does the professor imply about the jacket's original price?",
+"o": [
+"It may never have been the real selling price",
+"It was always three hundred dollars",
+"It was lower than the sale price",
+"It was set by the customer"
+],
+"a": 0,
+"why": "whether or not the jacket was ever really sold at three hundred."
+},
+{
+"q": "What does the professor say about experts?",
+"o": [
+"They can also be influenced by anchors",
+"They are never influenced by anchors",
+"They set all anchors",
+"They ignore first numbers"
+],
+"a": 0,
+"why": "anchoring affects experts too."
+},
+{
+"q": "What is the lesson for managers?",
+"o": [
+"Use anchors carefully and notice their effect on your own decisions",
+"Never use any numbers",
+"Always choose the first number",
+"Trust experts completely"
+],
+"a": 0,
+"why": "not only to use anchors carefully, but also to recognize..."
+}
+]
+},
+{
+"id": "th2",
+"t": "talk",
+"lv": "hard",
+"title": "Keystone species",
+"lines": [
+{
+"v": "m",
+"x": "Let's continue with the idea of a keystone species: a species whose effect on its ecosystem is much larger than its numbers would suggest. A classic example is the sea otter along the Pacific coast. Sea otters eat sea urchins, and sea urchins eat kelp, the large seaweed that forms underwater forests. In places where otters disappeared, urchin populations grew rapidly and destroyed many kelp forests. When otters returned, the urchins declined and the kelp recovered. Since kelp forests shelter many species of fish, the otter indirectly supports a whole community. In other words, removing one species can trigger a chain of effects across the entire system."
+}
+],
+"q": [
+{
+"q": "What is a keystone species?",
+"o": [
+"A species with a much larger effect than its numbers suggest",
+"The largest species in an ecosystem",
+"A species that lives only in kelp",
+"The most common species in the ocean"
+],
+"a": 0,
+"why": "تعريف المحاضر في أول جملة."
+},
+{
+"q": "What role do sea urchins play in the example?",
+"o": [
+"They eat kelp",
+"They eat sea otters",
+"They protect fish",
+"They plant kelp"
+],
+"a": 0,
+"why": "sea urchins eat kelp."
+},
+{
+"q": "What happened where otters disappeared?",
+"o": [
+"Urchins increased and kelp forests were destroyed",
+"Kelp forests grew larger",
+"Fish populations increased",
+"Urchins disappeared too"
+],
+"a": 0,
+"why": "urchin populations grew rapidly and destroyed many kelp forests."
+},
+{
+"q": "Why does the professor say otters support a whole community?",
+"o": [
+"Kelp forests that otters protect shelter many fish",
+"Otters feed other animals directly",
+"Otters build homes for fish",
+"Otters clean the water"
+],
+"a": 0,
+"why": "indirectly: ثعالب البحر تحمي غابات عشب البحر، وهذه الغابات تؤوي أسماكاً كثيرة."
+},
+{
+"q": "What is the professor's main point?",
+"o": [
+"Removing one species can affect an entire ecosystem",
+"Otters are the largest sea animals",
+"Kelp is dangerous for fish",
+"Urchins should be removed"
+],
+"a": 0,
+"why": "removing one species can trigger a chain of effects."
+}
+]
+}
+]
+}

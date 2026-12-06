@@ -644,3 +644,18 @@ body.has-timer .p-body{padding-top:72px} body.has-timer #app{padding-top:68px}
 .skb b{text-align:left;font-weight:600}
 .tile.focus{box-shadow:0 0 0 2px var(--warm),var(--shadow)}
 .opt span.en{flex:1;text-align:left;direction:ltr}
+/* ---- listening ladder ---- */
+.lsbox{display:flex;align-items:center;gap:12px;margin:10px 0 6px}
+.lsplay{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:99px;border:0;background:var(--pri);color:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.lsplay .i{width:20px;height:20px}
+.lsplay.on{animation:pulse 1.6s infinite}
+.lsplay:disabled{background:var(--surface-2);color:var(--muted);box-shadow:inset 0 0 0 1px var(--hair)}
+.lsline{font-size:13px;color:var(--soft);margin:4px 0 8px}
+.lscard{background:var(--surface);border-radius:var(--r-l);box-shadow:0 0 0 2px var(--lc),var(--shadow);padding:14px;margin-top:12px}
+.lscard>.row b{font-size:17px;color:var(--lc);display:flex;align-items:center;gap:6px}
+.lscard.locked{box-shadow:var(--shadow);opacity:.75}
+.lscard.locked>.row b{color:var(--muted)}
+.lsg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.lsg button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;border:0;background:var(--surface-2);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;text-align:start}
+.lsg button b{font-weight:600}
+.lsg button:disabled{opacity:.5;cursor:default}
