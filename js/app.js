@@ -2631,7 +2631,7 @@ function tmTick() {
   el.classList.toggle("paused", !!S.timer.paused);
 }
 setInterval(() => { try { if (typeof S !== "undefined" && S && S.timer) tmTick(); } catch (e) {} }, 1000);
-/* ---------------- local assistant: llama.cpp (LFM3-Omni-2B) running on this computer ----------------
+/* ---------------- local assistant: Strata (Qwen3.8-Flash-Next) on this computer, via tools/ai_bridge.py on 127.0.0.1:8095 ----------------
    Answers only from the book's own rules, words and task cards, so a small model stays correct. */
 const LOCAL_AI = location.port === "8766" ? location.origin + "/llm" : "http://127.0.0.1:8095"; /* 8766 = tools/local_proxy.py */
 const LNA = /^http:\/\/127\./.test(LOCAL_AI) ? { targetAddressSpace: "loopback" } : {};
@@ -2695,8 +2695,8 @@ async function askLocal(q, hist) {
     if (fix) return "تصحيح الجمل يحتاج المساعد الذكي، وهو غير متاح على هذا الجهاز. اكتب سؤالك عن قاعدة أو كلمة، فأعرض لك شرحها من الكتاب.";
     return bookAnswer(q, ctx, src);
   }
-  const c = new AbortController(); const tm = setTimeout(() => c.abort(), 60000);
-  const call = async (msgs, mt, t) => { const r = await fetch(LOCAL_AI + "/v1/chat/completions", { ...LNA, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, max_tokens: mt, temperature: t }), signal: c.signal }); const j = await r.json(); return (((j.choices || [])[0] || {}).message?.content || "").trim(); };
+  const c = new AbortController(); const tm = setTimeout(() => c.abort(), 120000);
+  const call = async (msgs, mt, t) => { const r = await fetch(LOCAL_AI + "/v1/chat/completions", { ...LNA, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, max_tokens: mt, temperature: t }), signal: c.signal }); const j = await r.json(); return (((j.choices || [])[0] || {}).message?.content || "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/^[\s\S]*<\/think>/, "").trim(); };
   try {
     if (fix) {
       const sent = (q.match(/[A-Za-z][A-Za-z'’ ,.!?-]*[A-Za-z.!?]/g) || []).sort((x, y) => y.length - x.length)[0] || q;
