@@ -2845,7 +2845,7 @@ function tmTick() {
 setInterval(() => { try { if (typeof S !== "undefined" && S && S.timer) tmTick(); } catch (e) {} }, 1000);
 /* ---------------- local assistant: Strata (Qwen3.8-Flash-Next) on this computer, via tools/ai_bridge.py on 127.0.0.1:8095 ----------------
    Answers only from the book's own rules, words and task cards, so a small model stays correct. */
-const LOCAL_AI = location.port === "8766" ? location.origin + "/llm" : "http://127.0.0.1:8095"; /* 8766 = tools/local_proxy.py */
+const LOCAL_AI = (location.port === "8766" || location.port === "8443") ? location.origin + "/llm" : "http://127.0.0.1:8095"; /* 8766 = tools/local_proxy.py, 8443 = the bridge serving the tablet on the home network */
 const LNA = /^http:\/\/127\./.test(LOCAL_AI) ? { targetAddressSpace: "loopback" } : {};
 let localAI = false;
 /* Qwen on Strata thinks before answering. Light tasks (fix a sentence, answer from the book) skip thinking; grading keeps it. */
