@@ -1,0 +1,402 @@
+{
+"lr": [
+{
+"id": "re1",
+"lv": "easy",
+"v": "f",
+"s": "The library opens at nine.",
+"ar": "المكتبة تفتح الساعة التاسعة."
+},
+{
+"id": "re2",
+"lv": "easy",
+"v": "m",
+"s": "Please turn off your phone.",
+"ar": "من فضلك أطفئ هاتفك."
+},
+{
+"id": "re3",
+"lv": "easy",
+"v": "f",
+"s": "Your room is on the second floor.",
+"ar": "غرفتك في الطابق الثاني."
+},
+{
+"id": "re4",
+"lv": "easy",
+"v": "m",
+"s": "The bus stop is near the gate.",
+"ar": "موقف الحافلة قرب البوابة."
+},
+{
+"id": "re5",
+"lv": "easy",
+"v": "f",
+"s": "Class starts in ten minutes.",
+"ar": "الصف يبدأ بعد عشر دقائق."
+},
+{
+"id": "re6",
+"lv": "easy",
+"v": "m",
+"s": "You can pay with a card.",
+"ar": "يمكنك الدفع بالبطاقة."
+},
+{
+"id": "re7",
+"lv": "easy",
+"v": "f",
+"s": "The café is closed today.",
+"ar": "المقهى مغلق اليوم."
+},
+{
+"id": "re8",
+"lv": "easy",
+"v": "m",
+"s": "Bring your student ID with you.",
+"ar": "أحضر بطاقتك الجامعية معك."
+},
+{
+"id": "re9",
+"lv": "easy",
+"v": "f",
+"s": "Lunch is served until two.",
+"ar": "الغداء متوفر حتى الثانية."
+},
+{
+"id": "re10",
+"lv": "easy",
+"v": "m",
+"s": "Write your name on the paper.",
+"ar": "اكتب اسمك على الورقة."
+},
+{
+"id": "re11",
+"lv": "easy",
+"v": "f",
+"s": "The test will take one hour.",
+"ar": "الاختبار سيستغرق ساعة."
+},
+{
+"id": "re12",
+"lv": "easy",
+"v": "m",
+"s": "Meet me in front of the lab.",
+"ar": "قابلني أمام المختبر."
+},
+{
+"id": "rm1",
+"lv": "mid",
+"v": "f",
+"s": "Welcome to the campus tour. We will start at the main library.",
+"ar": "أهلاً بكم في جولة الحرم الجامعي. سنبدأ من المكتبة الرئيسية."
+},
+{
+"id": "rm2",
+"lv": "mid",
+"v": "m",
+"s": "Students can borrow up to ten books at a time.",
+"ar": "يمكن للطلاب استعارة عشرة كتب كحد أقصى في المرة."
+},
+{
+"id": "rm3",
+"lv": "mid",
+"v": "f",
+"s": "The computer lab is open until midnight during exam week.",
+"ar": "مختبر الحاسوب مفتوح حتى منتصف الليل في أسبوع الاختبارات."
+},
+{
+"id": "rm4",
+"lv": "mid",
+"v": "m",
+"s": "If you have any questions, please ask at the front desk.",
+"ar": "إن كان لديك أي سؤال فاسأل في مكتب الاستقبال."
+},
+{
+"id": "rm5",
+"lv": "mid",
+"v": "f",
+"s": "Your assignment must be submitted online before Friday.",
+"ar": "يجب تسليم واجبك إلكترونياً قبل يوم الجمعة."
+},
+{
+"id": "rm6",
+"lv": "mid",
+"v": "m",
+"s": "The professor's office hours are on Tuesday afternoons.",
+"ar": "الساعات المكتبية للأستاذ مساء أيام الثلاثاء."
+},
+{
+"id": "rm7",
+"lv": "mid",
+"v": "f",
+"s": "Parking is free for visitors after six in the evening.",
+"ar": "الموقف مجاني للزوار بعد السادسة مساءً."
+},
+{
+"id": "rm8",
+"lv": "mid",
+"v": "m",
+"s": "Please remember to return your key when you leave.",
+"ar": "تذكّر أن تعيد مفتاحك عند المغادرة."
+},
+{
+"id": "rm9",
+"lv": "mid",
+"v": "f",
+"s": "The gym offers free yoga classes for new members.",
+"ar": "النادي الرياضي يقدّم دروس يوغا مجانية للأعضاء الجدد."
+},
+{
+"id": "rm10",
+"lv": "mid",
+"v": "m",
+"s": "You will need a password to use the campus wireless network.",
+"ar": "ستحتاج كلمة مرور لاستخدام الشبكة اللاسلكية في الحرم."
+},
+{
+"id": "rm11",
+"lv": "mid",
+"v": "f",
+"s": "Our next stop is the student center, next to the bookstore.",
+"ar": "محطتنا التالية مركز الطلاب، بجانب متجر الكتب."
+},
+{
+"id": "rm12",
+"lv": "mid",
+"v": "m",
+"s": "Group study rooms can be reserved for two hours.",
+"ar": "يمكن حجز غرف الدراسة الجماعية لمدة ساعتين."
+},
+{
+"id": "rh1",
+"lv": "hard",
+"v": "f",
+"s": "Students who plan to study abroad next year should attend the information session on Thursday.",
+"ar": "على الطلاب الذين يخططون للدراسة في الخارج العام القادم حضور الجلسة التعريفية يوم الخميس."
+},
+{
+"id": "rh2",
+"lv": "hard",
+"v": "m",
+"s": "The research center was built in the nineteen sixties and was renovated after a fire in two thousand ten.",
+"ar": "بُني مركز الأبحاث في الستينيات، وجُدّد بعد حريق عام 2010."
+},
+{
+"id": "rh3",
+"lv": "hard",
+"v": "f",
+"s": "Although the deadline has passed, the department may accept late applications in special cases.",
+"ar": "رغم انتهاء الموعد، قد يقبل القسم الطلبات المتأخرة في حالات خاصة."
+},
+{
+"id": "rh4",
+"lv": "hard",
+"v": "m",
+"s": "To reduce waste, the cafeteria no longer provides plastic forks, so please bring your own.",
+"ar": "للتقليل من النفايات، لم يعد المطعم يوفّر شوكاً بلاستيكية، فأحضر شوكتك."
+},
+{
+"id": "rh5",
+"lv": "hard",
+"v": "f",
+"s": "The museum's newest exhibit explains how ancient cities managed their water supply.",
+"ar": "يشرح أحدث معارض المتحف كيف أدارت المدن القديمة مصادر مياهها."
+},
+{
+"id": "rh6",
+"lv": "hard",
+"v": "m",
+"s": "If the weather gets worse, the outdoor concert will be moved to the main auditorium.",
+"ar": "إذا ساء الطقس، ستُنقل الحفلة الخارجية إلى القاعة الرئيسية."
+},
+{
+"id": "rh7",
+"lv": "hard",
+"v": "f",
+"s": "Each team will present its findings, and the audience will vote for the most creative project.",
+"ar": "سيعرض كل فريق نتائجه، وسيصوّت الحضور لأكثر مشروع إبداعاً."
+},
+{
+"id": "rh8",
+"lv": "hard",
+"v": "m",
+"s": "Professor Chen recommends reading the first two chapters before the discussion next week.",
+"ar": "يوصي البروفيسور تشن بقراءة الفصلين الأولين قبل النقاش الأسبوع القادم."
+},
+{
+"id": "rh9",
+"lv": "hard",
+"v": "f",
+"s": "Visitors are reminded that photography is not permitted inside the rare books collection.",
+"ar": "نذكّر الزوار بأن التصوير غير مسموح داخل قسم الكتب النادرة."
+},
+{
+"id": "rh10",
+"lv": "hard",
+"v": "m",
+"s": "Scholarship applicants must include two letters of recommendation and a short personal statement.",
+"ar": "على المتقدمين للمنحة إرفاق خطابي توصية وبيان شخصي قصير."
+},
+{
+"id": "rh11",
+"lv": "hard",
+"v": "f",
+"s": "The tour ends at the observatory, where you can see the city from the highest point on campus.",
+"ar": "تنتهي الجولة عند المرصد، حيث ترى المدينة من أعلى نقطة في الحرم."
+},
+{
+"id": "rh12",
+"lv": "hard",
+"v": "m",
+"s": "Because of the construction, the north entrance will be closed until the end of the semester.",
+"ar": "بسبب أعمال البناء، سيُغلق المدخل الشمالي حتى نهاية الفصل."
+}
+],
+"iv": [
+{
+"id": "qe1",
+"lv": "easy",
+"q": "Where do you live, and what do you like about your neighborhood?",
+"model": "I live in Amman, in a quiet neighborhood. I like it because there is a small park near my house, and I can walk there every evening. The people are also very friendly.",
+"tip": "جواب مباشر (أين تسكن) ثم سبب ومثال بسيط (الحديقة، الجيران).",
+"sec": 30
+},
+{
+"id": "qe2",
+"lv": "easy",
+"q": "What do you usually do on weekends?",
+"model": "On weekends, I usually spend time with my family. On Friday we have lunch together, and on Saturday I go to the gym or meet my friends at a café. It helps me relax before the new week.",
+"tip": "اذكر نشاطين، ثم جملة عن سبب حبك لهما.",
+"sec": 30
+},
+{
+"id": "qe3",
+"lv": "easy",
+"q": "What is your favorite food, and why?",
+"model": "My favorite food is mansaf. It is a traditional dish in Jordan, and my mother cooks it very well. We usually eat it on special days, so it reminds me of happy family times.",
+"tip": "الطعام + السبب + ذكرى صغيرة تجعل الجواب حياً.",
+"sec": 30
+},
+{
+"id": "qe4",
+"lv": "easy",
+"q": "Tell me about your best friend.",
+"model": "My best friend is Ahmad. We met at school when we were twelve. He is funny and very helpful. When I had problems with math, he studied with me every day until I passed the exam.",
+"tip": "من هو؟ كيف تعارفتما؟ صفة واحدة مع مثال.",
+"sec": 30
+},
+{
+"id": "qe5",
+"lv": "easy",
+"q": "Do you prefer the morning or the evening? Why?",
+"model": "I prefer the morning because my mind is fresh and I can focus better. For example, I always study English from seven to nine a.m., and I remember new words more easily at that time.",
+"tip": "اختر واحداً بوضوح، ثم سبباً ومثالاً من يومك.",
+"sec": 30
+},
+{
+"id": "qe6",
+"lv": "easy",
+"q": "What is a place you would like to visit?",
+"model": "I would like to visit Japan. I am interested in its culture and technology. I want to see Tokyo and also visit the old temples in Kyoto. I think it would be a very different experience for me.",
+"tip": "المكان + سببان قصيران + ماذا ستفعل هناك.",
+"sec": 30
+},
+{
+"id": "qm1",
+"lv": "mid",
+"q": "Tell me about a time you helped someone.",
+"model": "Last year, a new student in my class did not speak Arabic well, so I offered to help him. I showed him around the campus and explained our assignments. After a month, he felt more confident, and now we are good friends.",
+"tip": "قصة قصيرة: الموقف، ماذا فعلت، النتيجة.",
+"sec": 45
+},
+{
+"id": "qm2",
+"lv": "mid",
+"q": "Describe a skill you would like to learn and explain why.",
+"model": "I would like to learn data analysis. Many companies now make decisions using data, and this skill would help me in my business studies. I plan to take an online course and practice with real company reports.",
+"tip": "المهارة + سبب مرتبط بدراستك أو عملك + خطة بسيطة.",
+"sec": 45
+},
+{
+"id": "qm3",
+"lv": "mid",
+"q": "How do you usually prepare for an important exam?",
+"model": "I start about two weeks before the exam. First, I make a plan and divide the material into small parts. Then I review every day and solve old questions. The day before the exam, I sleep early instead of studying all night.",
+"tip": "خطوات مرتبة بأدوات ربط: First, Then, Finally.",
+"sec": 45
+},
+{
+"id": "qm4",
+"lv": "mid",
+"q": "Tell me about a book, film, or video that taught you something.",
+"model": "I watched a documentary about small businesses in Africa. It showed how a woman started a company with very little money. I learned that a good idea and hard work can be more important than a big budget.",
+"tip": "ما هو؟ ماذا حدث فيه باختصار؟ ماذا تعلمت؟",
+"sec": 45
+},
+{
+"id": "qm5",
+"lv": "mid",
+"q": "What is a challenge you faced at university or work?",
+"model": "My biggest challenge was managing my time when I started my internship. I had classes and work at the same time. I solved it by using a weekly planner and doing my assignments early in the morning before work.",
+"tip": "التحدي + لماذا كان صعباً + كيف حللته.",
+"sec": 45
+},
+{
+"id": "qm6",
+"lv": "mid",
+"q": "Describe a teacher who influenced you.",
+"model": "My high school English teacher had a big influence on me. She encouraged us to read short stories and discuss them in class. Because of her, I started enjoying English instead of being afraid of it.",
+"tip": "من هي/هو + ماذا فعل + كيف غيّرك.",
+"sec": 45
+},
+{
+"id": "qh1",
+"lv": "hard",
+"q": "Some people think online classes are as effective as classes on campus. What is your opinion?",
+"model": "In my opinion, online classes can be effective, but they are not equal to campus classes for every subject. For theory courses, recorded lectures let students review difficult parts many times. However, for courses that need discussion or lab work, face-to-face interaction is much more effective. So I think the best option is a combination of both.",
+"tip": "رأي واضح + سبب ومثال لكل جانب + خلاصة.",
+"sec": 45
+},
+{
+"id": "qh2",
+"lv": "hard",
+"q": "Should universities require students to do an internship before graduating? Why or why not?",
+"model": "I believe universities should require an internship. Students learn theory in class, but an internship shows them how that theory works in real companies. For example, during my training at a software company, I learned teamwork and deadlines that no course taught me. It also helps students build connections for their first job.",
+"tip": "موقف + سببان + مثال شخصي حقيقي.",
+"sec": 45
+},
+{
+"id": "qh3",
+"lv": "hard",
+"q": "Is it better to work for a large company or a small company at the start of a career?",
+"model": "At the start of a career, I think a small company is often better. In a small company, young employees usually get more responsibility and learn several roles at once. In a large company, training is more organized, but new employees may only do one small task. Learning many skills early can make a career stronger later.",
+"tip": "قارن بين الخيارين ثم اختر واحداً بسبب واضح.",
+"sec": 45
+},
+{
+"id": "qh4",
+"lv": "hard",
+"q": "How has technology changed the way students learn?",
+"model": "Technology has made learning more flexible. Students can watch lectures online, use apps to practice languages, and search for information in seconds. On the other hand, it can also distract them, especially social media. So technology is helpful when students use it with clear goals and good habits.",
+"tip": "تغيير إيجابي + مثال + جانب سلبي + خلاصة متوازنة.",
+"sec": 45
+},
+{
+"id": "qh5",
+"lv": "hard",
+"q": "Do you think governments should spend more money on public transportation or on roads?",
+"model": "I think governments should spend more on public transportation. Good buses and trains reduce traffic and pollution, and they help people who cannot afford a car. For example, after Amman opened its rapid bus line, many students started using it instead of taxis. Roads are important too, but they encourage more cars in the long run.",
+"tip": "رأي + سببان + مثال من مدينتك + اعتراف بالرأي الآخر.",
+"sec": 45
+},
+{
+"id": "qh6",
+"lv": "hard",
+"q": "What qualities make a good leader in a team project?",
+"model": "In my view, a good leader needs to be organized and a good listener. An organized leader divides the work clearly and sets deadlines, so the team does not waste time. A good listener considers everyone's ideas, which makes members feel valued and more motivated. In my last group project, our leader did both, and we finished early with a high grade.",
+"tip": "صفتان + لماذا تهم كل صفة + مثال من تجربتك.",
+"sec": 45
+}
+]
+}

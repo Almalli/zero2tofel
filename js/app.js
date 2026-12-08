@@ -221,7 +221,7 @@ function render() {
   if (!booted) return;
   if (needAuth()) return renderAuth();
   if (!S.tourOffered && r !== "welcome") { renderWelcome(); return; }
-  const map = { home: renderHome, plan: renderPlan, path: () => renderPath(a), review: renderReview, practice: renderPractice, task: () => renderTask(a), listen: renderListen, read: renderReadLad, day: () => renderDay(a), grammar: renderGrammar, rule: () => renderRule(a), profile: renderProfile, words: renderWords, scores: renderScores };
+  const map = { home: renderHome, plan: renderPlan, path: () => renderPath(a), review: renderReview, practice: renderPractice, task: () => renderTask(a), listen: renderListen, read: renderReadLad, speak: renderSpeak, day: () => renderDay(a), grammar: renderGrammar, rule: () => renderRule(a), profile: renderProfile, words: renderWords, scores: renderScores };
   try { (map[r] || renderHome)(); } catch (e) { console.error(e); app.innerHTML = `<div class="screen"><div class="card">حدث خطأ في هذه الصفحة. <a href="#home">ارجع إلى الرئيسية</a></div></div>` + nav(r); }
   window.scrollTo(0, 0);
   try { firstTip(r || "home"); } catch (e) {}
@@ -887,6 +887,7 @@ const STEP = {
     else if (P.kind === "quiz") { S.quizzes[s.quiz] = Math.max(S.quizzes[s.quiz] || 0, acc); title = acc >= 70 ? "نجحت في اختبار الفصل!" : "أنهيت اختبار الفصل"; sub = acc < 70 ? `<p class="muted">راجع كلمات الفصل وقواعده، ثم أعد الاختبار.</p>` : ""; }
     else if (P.kind === "prac") { pracMark(s.prac, P.total || P.self != null ? acc : null); if (P.total || P.self != null) skillLog(({ cw: "R", dl: "R", ap: "R", cr: "L", cv: "L", an: "L", tk: "L", bas: "W", em: "W", ad: "W", lr: "S", iv: "S" })[s.prac], acc); title = "أنهيت التمرين!"; }
     else if (P.kind === "rule") { S.rules[s.rid] = Math.max(S.rules[s.rid] || 0, acc); title = "أنهيت تمارين القاعدة!"; }
+    else if (P.kind === "speak") { const lv = s.speak, prev = spBest(lv); (S.spb = S.spb || {})[lv] = Math.max(prev, acc); skillLog("S", acc); const nx = lv === "easy" ? "mid" : lv === "mid" ? "hard" : null; title = acc >= PASS ? (nx && prev < PASS ? `أحسنت! فُتحت المحادثة ${LVA[nx]}` : "أحسنت!") : `حصلت على ${acc}%، والمطلوب ${PASS}% لفتح الدرجة التالية`; }
     else if (P.kind === "readlad") { const lv = s.readlad, prev = rdBest(lv); (S.rdb = S.rdb || {})[lv] = Math.max(prev, acc); skillLog("R", acc); const nx = lv === "easy" ? "mid" : lv === "mid" ? "hard" : null; title = acc >= PASS ? (nx && prev < PASS ? `أحسنت! فُتحت القراءة ${LVA[nx]}` : "أحسنت!") : `حصلت على ${acc}%، والمطلوب ${PASS}% لفتح الدرجة التالية`; }
     else if (P.kind === "listen") { const lv = s.listen, prev = lsBest(lv); (S.lsb = S.lsb || {})[lv] = Math.max(prev, acc); skillLog("L", acc); const nx = lv === "easy" ? "mid" : lv === "mid" ? "hard" : null; title = acc >= PASS ? (nx && prev < PASS ? `أحسنت! فُتح الاستماع ${LVA[nx]}` : "أحسنت!") : `حصلت على ${acc}%، والمطلوب ${PASS}% لفتح الدرجة التالية`; }
     else if (P.kind === "drill") { P.acc = acc; if (P.pk) pracMark(P.pk, P.total ? acc : null); title = P.total ? (acc >= 90 ? "ممتاز! أتقنت التمرين" : acc >= 60 ? "أنهيت التمرين" : "أنهيت التمرين، والمستوى الأسهل قد يناسبك الآن") : "أنهيت التمرين"; }
@@ -1208,6 +1209,7 @@ function renderPractice() {
     <div class="lbl" style="margin-top:6px">قبل أول تمرين في كل مهمة تقرأ بطاقتها: كيف تحلها، وكم دقيقة لكل خطوة.</div></div>
    <a class="tile wide focus" href="#listen" style="--c:#12B76A;color:inherit;margin-top:12px"><span class="ib">${ic("vol")}</span><div class="t"><div style="font-weight:600">الاستماع: سهل ← متوسط ← صعب</div><span>${(() => { const b = ["easy", "mid", "hard"].map(l => (S.lsb || {})[l] || 0); return b.some(Boolean) ? `أفضل نتائجك: ${b.map(x => x + "%").join(" · ")}` : "42 تمريناً بأنواع اختبار 2026، تُصحَّح فوراً"; })()}</span></div>${ic("chev")}</a>
    <a class="tile wide focus" href="#read" style="--c:#F79009;color:inherit;margin-top:10px"><span class="ib">${ic("book")}</span><div class="t"><div style="font-weight:600">القراءة: سهل ← متوسط ← صعب</div><span>${(() => { const b = ["easy", "mid", "hard"].map(l => (S.rdb || {})[l] || 0); return b.some(Boolean) ? `أفضل نتائجك: ${b.map(x => x + "%").join(" · ")}` : "24 نصاً وإكمال الكلمات، تُصحَّح فوراً مع شرح"; })()}</span></div>${ic("chev")}</a>
+   <a class="tile wide focus" href="#speak" style="--c:#7A5AF8;color:inherit;margin-top:10px"><span class="ib">${ic("mic")}</span><div class="t"><div style="font-weight:600">المحادثة: سهل ← متوسط ← صعب</div><span>${(() => { const b = ["easy", "mid", "hard"].map(l => (S.spb || {})[l] || 0); return b.some(Boolean) ? `أفضل نتائجك: ${b.map(x => x + "%").join(" · ")}` : "ترديد 36 جملة ومقابلة 18 سؤالاً، تُصحَّح بصوتك"; })()}</span></div>${ic("chev")}</a>
    ${groups}
    <a class="tile wide" href="#grammar" style="--c:#5B5BF6;color:inherit;margin-top:12px"><span class="ib">${ic("text")}</span><div class="t"><div style="font-weight:600">القواعد</div><span>31 قاعدة بتمارينها</span></div>${ic("chev")}</a></div>` + nav("practice");
 }
@@ -1387,13 +1389,14 @@ Object.assign(STEP, {
     pb.querySelectorAll(".chipw").forEach(b => b.onclick = () => { const p = ta.selectionStart; ta.value = ta.value.slice(0, p) + (p && !/\s$/.test(ta.value.slice(0, p)) ? " " : "") + b.textContent + " " + ta.value.slice(p); ta.focus(); count(); });
     const stop = runTimer(s.mins * 60, () => toast("انتهى الوقت. أنهِ جملتك واضغط «انتهيت»"));
     pf.className = "p-foot"; pf.innerHTML = `<button class="btn" id="fin">انتهيت</button>`;
-    $("#fin").onclick = () => {
+    $("#fin").onclick = async () => {
       if ((ta.value.trim().match(/\S+/g) || []).length < 10) return toast("اكتب 10 كلمات على الأقل");
+      if (!canEval()) await probeLocalAI();
       stop(); const text = ta.value.trim();
       S.prac = S.prac || {}; const pr = S.prac[P.pk] || (S.prac[P.pk] = { n: 0 }); pr.ids = [...new Set([...(pr.ids || []), e.id])]; save();
       const task = isE ? `Write an Email (TOEFL 2026). Scenario: ${e.scen} Points to include: ${e.bullets.join(" | ")}` : `Academic Discussion (TOEFL 2026). Professor: ${e.q} ${e.s1}: ${e.p1} ${e.s2}: ${e.p2}`;
       pb.innerHTML = `<div class="kicker">إجابتك</div><div class="card en" style="text-align:left;white-space:pre-wrap">${esc(text)}</div>
-        <div id="ai-box">${aiReady() ? `<button class="btn pri" id="eval">${ic("spark")} قيّمني بالمساعد</button>` : aiNote()}</div>
+        <div id="ai-box">${canEval() ? `<button class="btn pri" id="eval">${ic("spark")} قيّمني ${localAI ? "بـ Qwen" : "بالمساعد"}</button>` : aiNote()}</div>
         <div class="sec-h">نموذج الإجابة من الكتاب</div><div class="card en" style="text-align:left;white-space:pre-wrap">${esc(e.model)}</div><div class="note">${fmt(e.why)}</div>`;
       if ($("#eval")) $("#eval").onclick = () => evaluate(task, text, isE ? "email" : "discussion");
       footContinue(pf);
@@ -1428,9 +1431,9 @@ Object.assign(STEP, {
       if (!running) return; running = false; clearInterval(h);
       if (sr) try { sr.stop(); } catch (e) {}
       const url = rec ? await rec.stop() : null;
-      const text = heard.trim();
+      const text = heard.trim(); if (!canEval()) await probeLocalAI();
       $("#ivx").innerHTML = `${url ? `<audio controls src="${url}" style="width:100%;margin:10px 0"></audio>` : ""}
-        <div id="ai-box">${aiReady() ? (text ? `<button class="btn pri" id="eval">${ic("spark")} قيّمني بالمساعد</button>` : `<p class="tiny">لم يُحوَّل كلامك إلى نص، فلا يمكن تقييمه آلياً هذه المرة.</p>`) : aiNote()}</div>
+        <div id="ai-box">${canEval() ? (text ? `<button class="btn pri" id="eval">${ic("spark")} قيّمني بالمساعد</button>` : `<p class="tiny">لم يُحوَّل كلامك إلى نص، فلا يمكن تقييمه آلياً هذه المرة.</p>`) : aiNote()}</div>
         <div class="sec-h">نموذج الإجابة من الكتاب</div><div class="card en" style="text-align:left">${esc(q.model)} ${spk(q.model, 1)}</div><div class="note">${fmt(q.why)}</div>`;
       if ($("#eval")) $("#eval").onclick = () => evaluate(`Take an Interview (TOEFL 2026), 45 seconds, no preparation. Question: ${q.q}`, text, "interview");
       footContinue(pf);
@@ -1556,12 +1559,12 @@ function playUrl(url) {
     const p = a.play(); if (p) p.catch(() => { if (curAudio === a) curAudio = null; a._res = null; res(null); });
   });
 }
-async function playSeq(ids, texts, onLine) {
+async function playSeq(ids, texts, onLine, urlf = lsUrl) {
   const my = ++LSEQ;
   for (let k = 0; k < ids.length; k++) {
     if (my !== LSEQ) return false;
     onLine && onLine(k);
-    let r = await playUrl(lsUrl(ids[k]));
+    let r = await playUrl(urlf(ids[k]));
     if (my !== LSEQ) return false;
     if (r === null) r = await speakOneTTS(texts[k], "en");
     if (my !== LSEQ) return false;
@@ -1572,12 +1575,12 @@ async function playSeq(ids, texts, onLine) {
 }
 function lsStop() { LSEQ++; stopClip(); }
 function lsBox(id, lim) { return `<div class="lsbox"><button class="lsplay" id="${id}">${ic("vol")}<span>استمع</span></button><span class="tiny" id="${id}n">${lim >= 99 ? "تستطيع الإعادة متى أردت" : lim === 1 ? "مرة واحدة فقط، كما في الاختبار" : `مرتان فقط`}</span></div>`; }
-function lsBind(id, ids, texts, lim, onLine, onDone) {
+function lsBind(id, ids, texts, lim, onLine, onDone, urlf) {
   let plays = 0, busy = false; const b = $("#" + id), n = $("#" + id + "n");
   const go = async () => {
     if (busy || plays >= lim) return; plays++; busy = true; b.classList.add("on");
     if (lim < 99) n.textContent = plays >= lim ? "انتهت مرات الاستماع" : `بقيت ${lim - plays} ${lim - plays === 1 ? "مرة" : "مرات"}`;
-    const r = await playSeq(ids, texts, onLine); busy = false; if (b.isConnected) { b.classList.remove("on"); if (plays >= lim) b.disabled = true; }
+    const r = await playSeq(ids, texts, onLine, urlf); busy = false; if (b.isConnected) { b.classList.remove("on"); if (plays >= lim) b.disabled = true; }
     if (r && onDone) onDone();
   };
   b.onclick = go; setTimeout(go, 350); return go;
@@ -1638,6 +1641,105 @@ async function renderListen() {
   if ($("#lsskip")) $("#lsskip").onclick = () => { S.lsSkip = { mid: 1, hard: 1 }; save(); renderListen(); };
 }
 
+/* ---------------- speaking ladder: Listen & Repeat + Interview, easy -> mid -> hard (data/speaking.json) ---------------- */
+let SPK = null;
+async function loadSpeak() { if (!SPK) SPK = await fetch("data/speaking.json").then(r => r.json()); return SPK; }
+const spUrl = id => `audio/sp/${id}.mp3?v=1`;
+const SPLIM = { easy: 99, mid: 2, hard: 1 };
+const spBest = lv => ((S.spb || {})[lv]) || 0;
+const spOpen = lv => lv === "easy" || (lv === "mid" ? spBest("easy") >= PASS : spBest("mid") >= PASS) || !!(S.spSkip || {})[lv];
+function spItem(x, at) { P.spk = P.spk || []; if (at != null) P.spk[at] = x; else P.spk.push(x); P.self = Math.round(P.spk.reduce((a, b) => a + b, 0) / P.spk.length); return P.spk.length - 1; }
+function spSelf(pf, opts, onPick) {
+  pf.className = "p-foot"; pf.innerHTML = `<div class="seg3">${opts.map(([t], k) => `<button class="btn sec" data-k="${k}">${t}</button>`).join("")}</div>`;
+  pf.querySelectorAll("[data-k]").forEach(b => b.onclick = () => onPick(opts[+b.dataset.k]));
+}
+Object.assign(STEP, {
+  slr(s, pb, pf) {
+    const c = s.c;
+    pb.innerHTML = `<div class="kicker">الترديد · ${LVA[c.lv]}</div>${lsBox("spp", SPLIM[c.lv])}
+      ${c.lv === "easy" ? `<p class="small muted" style="margin:2px 0 8px">المعنى: ${esc(c.ar)}</p>` : ""}
+      <div class="card en" id="lrt" style="text-align:left;min-height:56px;color:var(--soft)">${SR ? "اسمع الجملة حتى نهايتها، ثم اضغط «سجّل» وأعدها بصوتك كما هي." : "اسمع الجملة وأعدها بصوت عالٍ، ثم اضغط «أظهر الجملة» وقيّم نفسك."}</div>`;
+    lsBind("spp", [c.id], [c.s], SPLIM[c.lv], null, null, spUrl);
+    pf.className = "p-foot"; pf.innerHTML = `<button class="btn" id="rec">${ic("mic")} ${SR ? "سجّل" : "أظهر الجملة"}</button>`;
+    let rec = null, heard = "", done = false;
+    const grade = txt => {
+      if (done) return; done = true; const d = wordDiff(c.s, txt || "");
+      $("#lrt").innerHTML = d.html + `<div class="tiny" style="margin-top:6px;direction:rtl;text-align:right">سمعتك تقول: <span class="en">${esc(txt || "…")}</span></div>`;
+      spItem(d.score); feedback(pf, d.score >= 80, d.score >= 95 ? "نطقت الجملة كاملة." : `${d.score}% من الكلمات. الكلمات بالأحمر لم تُفهم من كلامك، فاسمعها مرة أخرى.`);
+    };
+    $("#rec").onclick = () => {
+      if (!SR) { $("#lrt").innerHTML = esc(c.s); return spSelf(pf, [["قلتها كاملة", 100], ["معظمها", 70], ["لم أستطع", 30]], ([, v]) => { spItem(v); feedback(pf, v >= 80); }); }
+      if (rec) { try { rec.stop(); } catch (e) {} return; }
+      if ($("#spp").classList.contains("on")) return toast("انتظر حتى ينتهي الصوت، ثم سجّل");
+      lsStop(); $("#rec").innerHTML = ic("pause") + " إيقاف"; $("#rec").classList.add("bad");
+      rec = listenOnce(tx => { heard = tx; $("#lrt").textContent = tx; }, fin => grade(heard || fin));
+      if (!rec) { toast("لم يعمل الميكروفون، فقيّم نفسك هذه المرة"); $("#lrt").innerHTML = esc(c.s); return spSelf(pf, [["قلتها كاملة", 100], ["معظمها", 70], ["لم أستطع", 30]], ([, v]) => { spItem(v); feedback(pf, v >= 80); }); }
+      setTimeout(() => { try { rec && rec.stop(); } catch (e) {} }, (c.s.split(" ").length * 700) + 5000);
+    };
+  },
+  siv(s, pb, pf) {
+    const q = s.q, T = q.sec, lv = q.lv, target = lv === "easy" ? 45 : lv === "mid" ? 70 : 85;
+    pb.innerHTML = `<div class="kicker">المقابلة · ${LVA[lv]} · ${T} ثانية دون تحضير</div>${lsBox("spq", lv === "easy" ? 99 : 1)}
+      ${lv === "easy" ? `<div class="q en" style="text-align:left">${esc(q.q)}</div><div class="note calm">${esc(q.tip)}</div>` : `<details class="rbox"><summary>${ic("text")} أظهر السؤال مكتوباً</summary><div class="en" style="text-align:left">${esc(q.q)}</div></details>`}
+      <div style="text-align:center"><div id="ring" style="width:100px;height:100px;border-radius:50%;margin:8px auto;display:grid;place-items:center;font-size:26px;font-weight:600;box-shadow:inset 0 0 0 4px var(--hair-2)">0:${T}</div></div>
+      <div class="card en" id="ivt" style="text-align:left;min-height:60px;color:var(--soft);font-size:15px">${SR ? "اسمع السؤال، ثم اضغط «سجّل» وتكلم. سيظهر كلامك هنا." : "اسمع السؤال، ثم اضغط «سجّل» وتكلم."}</div><div id="ivx"></div>`;
+    lsBind("spq", [q.id], [q.q], lv === "easy" ? 99 : 1, null, null, spUrl);
+    pf.className = "p-foot"; pf.innerHTML = `<button class="btn" id="rec">${ic("mic")} سجّل الإجابة</button>`;
+    let rec = null, sr = null, heard = "", h = null, left = T, running = false, t0 = 0, last = 0, pauses = 0;
+    const finish = async () => {
+      if (!running) return; running = false; clearInterval(h);
+      if (sr) try { sr.stop(); } catch (e) {}
+      const url = rec ? await rec.stop() : null, text = heard.trim(), secs = Math.max(5, (Date.now() - t0) / 1000);
+      const words = (text.match(/[A-Za-z']+/g) || []).length, wpm = Math.round(words * 60 / secs);
+      if (!canEval()) await probeLocalAI();
+      let idx = null;
+      const metrics = SR ? `<div class="row small" style="gap:14px;flex-wrap:wrap;margin:10px 0"><span>الكلمات: <b>${words}</b> (الهدف ${target}+)</span><span>السرعة: <b>${wpm}</b> كلمة/دقيقة</span><span>توقفات طويلة: <b>${pauses}</b></span></div>` : "";
+      if (SR) { const fl = Math.max(0, Math.min(100, Math.round(words / target * 100) - pauses * 5)); idx = spItem(fl); }
+      $("#ivx").innerHTML = `${url ? `<audio controls src="${url}" style="width:100%;margin:10px 0"></audio>` : ""}${metrics}
+        <div id="ai-box">${SR && text && canEval() ? `<button class="btn pri" id="eval">${ic("spark")} قيّمني ${localAI ? "بـ Qwen" : "بالمساعد"}</button><p class="tiny">بدون التقييم تُحسب درجتك من الطلاقة فقط.</p>` : SR ? "" : `<p class="tiny">استمع لتسجيلك وقارنه بالنموذج، ثم قيّم نفسك في الأسفل.</p>`}</div>
+        <div class="sec-h">نموذج إجابة</div><div class="card en" style="text-align:left">${esc(q.model)} ${spk(q.model, 1)}</div><div class="note">${esc(q.tip)}</div>`;
+      if ($("#eval")) $("#eval").onclick = () => evaluate(`Take an Interview (TOEFL 2026), ${T} seconds, no preparation. Question: ${q.q}`, text, "interview", sc => spItem(Math.round(sc * 20), idx));
+      if (SR) footContinue(pf); else spSelf(pf, [["أجبت بوضوح", 90], ["توقفت كثيراً", 60], ["لم أستطع", 30]], ([, v]) => { spItem(v); next(); });
+    };
+    $("#rec").onclick = async () => {
+      if (running) return finish();
+      lsStop(); rec = await recorder(); if (rec) rec.start();
+      sr = listenOnce(tx => { const n = Date.now(); if (last && n - last > 3000) pauses++; last = n; heard = tx; $("#ivt").textContent = tx; });
+      if (!rec && !sr) { toast("لم يعمل الميكروفون. اسمح للمتصفح باستخدامه، أو قيّم نفسك"); $("#ivx").innerHTML = `<div class="sec-h">نموذج إجابة</div><div class="card en" style="text-align:left">${esc(q.model)} ${spk(q.model, 1)}</div>`; return spSelf(pf, [["أجبت بوضوح", 90], ["توقفت كثيراً", 60], ["لم أستطع", 30]], ([, v]) => { spItem(v); next(); }); }
+      running = true; t0 = last = Date.now(); $("#rec").innerHTML = ic("pause") + " إنهاء"; $("#rec").classList.add("bad");
+      h = setInterval(() => { left--; const r = $("#ring"); if (r) { r.textContent = `0:${String(Math.max(0, left)).padStart(2, "0")}`; r.style.boxShadow = `inset 0 0 0 4px var(--bad)`; } if (left <= 0) finish(); }, 1000);
+    };
+  },
+});
+function spSteps(lv, type) {
+  const out = [];
+  if (!type || type === "lr") shuffle(SPK.lr.filter(x => x.lv === lv)).slice(0, type ? 8 : 5).forEach(c => out.push({ t: "slr", c }));
+  if (!type || type === "iv") shuffle(SPK.iv.filter(x => x.lv === lv)).slice(0, type ? 3 : 1).forEach(q => out.push({ t: "siv", q }));
+  return out;
+}
+async function startSpeak(lv, type) {
+  await loadSpeak(); if (!spOpen(lv)) return toast(`أكمل ${LVA[lv === "hard" ? "mid" : "easy"]} بنسبة ${PASS}% أولاً`);
+  probeLocalAI();
+  startPlayer({ kind: "speak", lv, steps: [...spSteps(lv, type), { t: "done", speak: lv }], graded: true });
+}
+async function renderSpeak() {
+  if (!SPK) { app.innerHTML = topbar("المحادثة") + `<div class="screen"><div class="card" style="text-align:center">يجهّز التمارين…</div></div>` + nav("practice"); await loadSpeak(); if (route !== "speak") return; }
+  const TY = { lr: ["الترديد", "جمل"], iv: ["المقابلة", "أسئلة"] };
+  const card = lv => { const open = spOpen(lv), b = spBest(lv);
+    return `<div class="lscard ${open ? "" : "locked"}" style="--lc:${LVC[lv]}"><div class="row" style="justify-content:space-between"><b>${open ? "" : ic("lock") + " "}${LVA[lv]}</b><span class="tiny">${b ? `أفضل نتيجة ${b}%${b >= PASS ? " ✓" : ""}` : open ? "لم تبدأ بعد" : `يُفتح بعد ${PASS}% في ${LVA[lv === "hard" ? "mid" : "easy"]}`}</span></div>
+     <p class="small muted" style="margin:6px 0 10px">${{ easy: "جمل قصيرة بطيئة مع معناها، وأسئلة شخصية بسيطة في 30 ثانية مع تلميح.", mid: "جمل أطول بسرعة شبه عادية (مرتان للاستماع)، وأسئلة عن تجاربك في 45 ثانية.", hard: "جمل طويلة بسرعة الاختبار (مرة واحدة)، وأسئلة رأي في 45 ثانية." }[lv]}</p>
+     <button class="btn ${open ? "pri" : "sec"}" data-spgo="${lv}" ${open ? "" : "disabled"}>${ic("play")} تمرين مختلط (${LVA[lv]})</button>
+     <div class="lsg">${Object.entries(TY).map(([t, [ar, u]]) => `<button data-spgo="${lv}" data-t="${t}" ${open ? "" : "disabled"}><b>${ar}</b><span class="tiny">${SPK[t].filter(x => x.lv === lv).length} ${u}</span></button>`).join("")}</div></div>`; };
+  app.innerHTML = topbar("المحادثة") + `<div class="screen"><a href="#practice" class="back">${ic("back")} التدريب</a>
+   <div class="hero" style="--lvc:#7A5AF8"><div class="lbl"><span class="pill">نوعان مثل اختبار 2026</span></div><h2 style="margin-top:12px">المحادثة من السهل إلى الصعب</h2>
+   <div class="lbl" style="margin-top:6px">الترديد يُصحَّح بمقارنة كلامك بالجملة. المقابلة تُقاس بطلاقتك${localAI ? "، ويقيّمها Qwen على جهازك" : ""}. ${PASS}% تفتح الدرجة التالية.</div></div>
+   ${SR ? "" : `<div class="note">تصحيح الكلام بالصوت يعمل في متصفح Edge أو Chrome. في هذا المتصفح ستسمع وتسجّل ثم تقيّم نفسك.</div>`}
+   ${["easy", "mid", "hard"].map(card).join("")}
+   ${!spOpen("mid") || !spOpen("hard") ? `<button class="linkbtn small" id="spskip" style="margin:10px auto;display:block">أعرف مستواي: افتح كل الدرجات</button>` : ""}</div>` + nav("practice");
+  app.querySelectorAll("[data-spgo]").forEach(b => b.onclick = () => startSpeak(b.dataset.spgo, b.dataset.t));
+  if ($("#spskip")) $("#spskip").onclick = () => { S.spSkip = { mid: 1, hard: 1 }; save(); renderSpeak(); };
+}
+
 /* ---------------- reading ladder: easy -> mid -> hard (data/reading.json + Complete the Words) ---------------- */
 const RDLV = { easy: "intro", mid: "mid", hard: "adv" };
 const RDTYPE = { cw: ["أكمل الكلمات", "Complete the Words"], daily: ["نصوص الحياة اليومية", "Read in Daily Life"], academic: ["نصوص أكاديمية", "Academic Passage"] };
@@ -1683,19 +1785,22 @@ async function askAI(system, messages, max_tokens = 900) {
 const EVAL_SYS = `You are an experienced TOEFL iBT (January 2026 format) rater and a kind teacher for an Arabic-speaking learner (target score 4.5 on the 1-6 scale).
 Score the response on the official 0-5 task scale. Be honest and specific. Write all explanations in simple Arabic; keep English quotes from the text as they are.
 Reply with JSON only, no other text: {"score": number 0-5 (halves allowed), "summary": "one Arabic sentence", "good": ["max 3 short Arabic points"], "fix": [{"wrong": "exact English phrase", "right": "corrected English", "why": "short Arabic reason"}] (max 5), "better": "an improved English version of the response, same ideas, same length range"}`;
-async function evaluate(task, text, kind) {
-  const box = $("#ai-box"); box.innerHTML = `<div class="card" style="text-align:center">${ic("spark")} المساعد يقيّم إجابتك…</div>`;
+const canEval = () => aiReady() || localAI;
+async function evaluate(task, text, kind, onScore) {
+  const box = $("#ai-box"), loc = localAI;
+  box.innerHTML = `<div class="card" style="text-align:center">${ic("spark")} ${loc ? "Qwen على جهازك يقيّم إجابتك… (15 إلى 40 ثانية)" : "المساعد يقيّم إجابتك…"}</div>`;
   try {
-    const out = await askAI(EVAL_SYS, [{ role: "user", content: `TASK TYPE: ${kind}\n${task}\n\nSTUDENT RESPONSE:\n${text}` }], 1400);
+    const um = `TASK TYPE: ${kind}\n${task}\n\nSTUDENT RESPONSE:\n${text}`;
+    const out = loc ? await localChat([{ role: "system", content: EVAL_SYS }, { role: "user", content: um }], 1400, 0, true) : await askAI(EVAL_SYS, [{ role: "user", content: um }], 1400);
     const j = JSON.parse(out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1));
     const sc = Math.max(0, Math.min(5, +j.score || 0));
-    pracMark(P ? P.pk : kind, Math.round(sc * 20));
+    if (P && P.pk) pracMark(P.pk, Math.round(sc * 20)); if (onScore) onScore(sc);
     box.innerHTML = `<div class="card"><div class="row"><div class="burst" style="width:64px;height:64px;border-radius:20px;margin:0;background:${sc >= 4 ? "var(--ok)" : sc >= 3 ? "var(--warm)" : "var(--bad)"};font-size:22px;font-weight:600">${sc}</div><div><div class="tiny">الدرجة التقديرية من 5</div><b>${esc(j.summary || "")}</b></div></div>
       ${(j.good || []).map(g => `<div class="row small" style="margin-top:8px;color:var(--ok)">${ic("check")}<span style="color:var(--ink)">${esc(g)}</span></div>`).join("")}
       ${(j.fix || []).map(f => `<div class="mist"><div class="w en">${esc(f.wrong)}</div><div class="r en">${esc(f.right)}</div><div class="small muted">${esc(f.why)}</div></div>`).join("")}
       ${j.better ? `<div class="sec-h">نسخة محسّنة من إجابتك</div><div class="ex en" style="white-space:pre-wrap">${esc(j.better)}</div>` : ""}
-      <p class="tiny">تقدير من المساعد (Claude Haiku 5.5)، لا درجة رسمية.</p></div>`;
-  } catch (e) { box.innerHTML = `<div class="note">تعذر التقييم الآن. تحقق من الاتصال، أو أن دالة المساعد مفعّلة. <button class="lk" id="retry">حاول مرة أخرى</button></div>`; $("#retry").onclick = () => evaluate(task, text, kind); }
+      <p class="tiny">${loc ? "تقدير من Qwen على جهازك" : "تقدير من المساعد (Claude Haiku 5.5)"}، لا درجة رسمية.</p></div>`;
+  } catch (e) { box.innerHTML = `<div class="note">تعذر التقييم الآن. تحقق من الاتصال، أو أن دالة المساعد مفعّلة. <button class="lk" id="retry">حاول مرة أخرى</button></div>`; $("#retry").onclick = () => evaluate(task, text, kind, onScore); }
 }
 const CHAT_SYS = `You are "مساعد التوفل", a friendly English and TOEFL iBT (2026 format, 1-6 scale) tutor inside the study website "Zero2Tofel" (based on the book "التوفل في أربعة أشهر"). The learner is an Arabic speaker preparing for a business PhD, target 4.5 in every section.
 Answer in simple Arabic, short and clear. Use this format when explaining: one-line explanation, then "مثال:" with an English example and its Arabic meaning. Keep English words/sentences in English. If asked to correct English, show the corrected sentence and why. Do not invent official TOEFL rules; if unsure, say so.`;
@@ -2671,6 +2776,16 @@ setInterval(() => { try { if (typeof S !== "undefined" && S && S.timer) tmTick()
 const LOCAL_AI = location.port === "8766" ? location.origin + "/llm" : "http://127.0.0.1:8095"; /* 8766 = tools/local_proxy.py */
 const LNA = /^http:\/\/127\./.test(LOCAL_AI) ? { targetAddressSpace: "loopback" } : {};
 let localAI = false;
+/* Qwen on Strata thinks before answering. Light tasks (fix a sentence, answer from the book) skip thinking; grading keeps it. */
+async function localChat(msgs, mt, temperature, think, ms = 180000) {
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), ms);
+  try {
+    const r = await fetch(LOCAL_AI + "/v1/chat/completions", { ...LNA, method: "POST", headers: { "Content-Type": "application/json" }, signal: c.signal,
+      body: JSON.stringify({ messages: msgs, max_tokens: mt + (think ? 1500 : 200), temperature, ...(think ? {} : { chat_template_kwargs: { enable_thinking: false } }) }) });
+    const j = await r.json();
+    return (((j.choices || [])[0] || {}).message?.content || "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/^[\s\S]*<\/think>/, "").trim();
+  } finally { clearTimeout(tm); }
+}
 async function probeLocalAI() {
   const was = localAI;
   try { const c = new AbortController(); setTimeout(() => c.abort(), 1500); const j = await (await fetch(LOCAL_AI + "/health", { signal: c.signal, ...LNA })).json(); localAI = j.status === "ok"; } catch (e) { localAI = false; }
@@ -2731,7 +2846,7 @@ async function askLocal(q, hist) {
     return bookAnswer(q, ctx, src);
   }
   const c = new AbortController(); const tm = setTimeout(() => c.abort(), 120000);
-  const call = async (msgs, mt, t) => { const r = await fetch(LOCAL_AI + "/v1/chat/completions", { ...LNA, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, max_tokens: mt + 1500, temperature: t }) /* Qwen thinks first: room for its reasoning tokens */, signal: c.signal }); const j = await r.json(); return (((j.choices || [])[0] || {}).message?.content || "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/^[\s\S]*<\/think>/, "").trim(); };
+  const call = (msgs, mt, t) => localChat(msgs, mt, t, false, 60000);
   try {
     if (fix) {
       const sent = (q.match(/[A-Za-z][A-Za-z'’ ,.!?-]*[A-Za-z.!?]/g) || []).sort((x, y) => y.length - x.length)[0] || q;
