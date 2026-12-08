@@ -221,7 +221,7 @@ function render() {
   if (!booted) return;
   if (needAuth()) return renderAuth();
   if (!S.tourOffered && r !== "welcome") { renderWelcome(); return; }
-  const map = { home: renderHome, plan: renderPlan, path: () => renderPath(a), review: renderReview, practice: renderPractice, task: () => renderTask(a), listen: renderListen, day: () => renderDay(a), grammar: renderGrammar, rule: () => renderRule(a), profile: renderProfile, words: renderWords, scores: renderScores };
+  const map = { home: renderHome, plan: renderPlan, path: () => renderPath(a), review: renderReview, practice: renderPractice, task: () => renderTask(a), listen: renderListen, read: renderReadLad, day: () => renderDay(a), grammar: renderGrammar, rule: () => renderRule(a), profile: renderProfile, words: renderWords, scores: renderScores };
   try { (map[r] || renderHome)(); } catch (e) { console.error(e); app.innerHTML = `<div class="screen"><div class="card">حدث خطأ في هذه الصفحة. <a href="#home">ارجع إلى الرئيسية</a></div></div>` + nav(r); }
   window.scrollTo(0, 0);
   try { firstTip(r || "home"); } catch (e) {}
@@ -887,6 +887,7 @@ const STEP = {
     else if (P.kind === "quiz") { S.quizzes[s.quiz] = Math.max(S.quizzes[s.quiz] || 0, acc); title = acc >= 70 ? "نجحت في اختبار الفصل!" : "أنهيت اختبار الفصل"; sub = acc < 70 ? `<p class="muted">راجع كلمات الفصل وقواعده، ثم أعد الاختبار.</p>` : ""; }
     else if (P.kind === "prac") { pracMark(s.prac, P.total || P.self != null ? acc : null); if (P.total || P.self != null) skillLog(({ cw: "R", dl: "R", ap: "R", cr: "L", cv: "L", an: "L", tk: "L", bas: "W", em: "W", ad: "W", lr: "S", iv: "S" })[s.prac], acc); title = "أنهيت التمرين!"; }
     else if (P.kind === "rule") { S.rules[s.rid] = Math.max(S.rules[s.rid] || 0, acc); title = "أنهيت تمارين القاعدة!"; }
+    else if (P.kind === "readlad") { const lv = s.readlad, prev = rdBest(lv); (S.rdb = S.rdb || {})[lv] = Math.max(prev, acc); skillLog("R", acc); const nx = lv === "easy" ? "mid" : lv === "mid" ? "hard" : null; title = acc >= PASS ? (nx && prev < PASS ? `أحسنت! فُتحت القراءة ${LVA[nx]}` : "أحسنت!") : `حصلت على ${acc}%، والمطلوب ${PASS}% لفتح الدرجة التالية`; }
     else if (P.kind === "listen") { const lv = s.listen, prev = lsBest(lv); (S.lsb = S.lsb || {})[lv] = Math.max(prev, acc); skillLog("L", acc); const nx = lv === "easy" ? "mid" : lv === "mid" ? "hard" : null; title = acc >= PASS ? (nx && prev < PASS ? `أحسنت! فُتح الاستماع ${LVA[nx]}` : "أحسنت!") : `حصلت على ${acc}%، والمطلوب ${PASS}% لفتح الدرجة التالية`; }
     else if (P.kind === "drill") { P.acc = acc; if (P.pk) pracMark(P.pk, P.total ? acc : null); title = P.total ? (acc >= 90 ? "ممتاز! أتقنت التمرين" : acc >= 60 ? "أنهيت التمرين" : "أنهيت التمرين، والمستوى الأسهل قد يناسبك الآن") : "أنهيت التمرين"; }
     else if (P.kind === "cp") { (S.cp = S.cp || {})[s.cp] = Math.max(cpScore(s.cp) || 0, acc); const ok = acc >= PASS; title = ok ? `اجتزت نقطة تفتيش الفصل ${s.cp}!` : `حصلت على ${acc}%، والمطلوب ${PASS}%`; sub = ok ? `<p class="muted">فُتح الفصل التالي.</p>` : `<p class="muted">راجع كلمات الفصل وقاعدته من «المراجعة»، ثم أعد المحاولة. أخطاؤك محفوظة في مراجعة اليوم.</p>`; }
@@ -1206,6 +1207,7 @@ function renderPractice() {
     <h2 style="margin-top:14px;font-size:20px">تدرّب على كل مهمة وحدها، متى أردت</h2>
     <div class="lbl" style="margin-top:6px">قبل أول تمرين في كل مهمة تقرأ بطاقتها: كيف تحلها، وكم دقيقة لكل خطوة.</div></div>
    <a class="tile wide focus" href="#listen" style="--c:#12B76A;color:inherit;margin-top:12px"><span class="ib">${ic("vol")}</span><div class="t"><div style="font-weight:600">الاستماع: سهل ← متوسط ← صعب</div><span>${(() => { const b = ["easy", "mid", "hard"].map(l => (S.lsb || {})[l] || 0); return b.some(Boolean) ? `أفضل نتائجك: ${b.map(x => x + "%").join(" · ")}` : "42 تمريناً بأنواع اختبار 2026، تُصحَّح فوراً"; })()}</span></div>${ic("chev")}</a>
+   <a class="tile wide focus" href="#read" style="--c:#F79009;color:inherit;margin-top:10px"><span class="ib">${ic("book")}</span><div class="t"><div style="font-weight:600">القراءة: سهل ← متوسط ← صعب</div><span>${(() => { const b = ["easy", "mid", "hard"].map(l => (S.rdb || {})[l] || 0); return b.some(Boolean) ? `أفضل نتائجك: ${b.map(x => x + "%").join(" · ")}` : "24 نصاً وإكمال الكلمات، تُصحَّح فوراً مع شرح"; })()}</span></div>${ic("chev")}</a>
    ${groups}
    <a class="tile wide" href="#grammar" style="--c:#5B5BF6;color:inherit;margin-top:12px"><span class="ib">${ic("text")}</span><div class="t"><div style="font-weight:600">القواعد</div><span>31 قاعدة بتمارينها</span></div>${ic("chev")}</a></div>` + nav("practice");
 }
@@ -1459,7 +1461,7 @@ Object.assign(STEP, {
   rtext(s, pb, pf) {
     const r = s.r;
     pb.innerHTML = `<div class="kicker">${r.kind === "daily" ? "نص من الحياة اليومية" : "نص أكاديمي"} · ${wordsIn(r.x)} كلمة · ${r.q.length} أسئلة</div>
-      <div class="q en" style="text-align:left;font-size:19px;margin:8px 0">${esc(r.title)}</div><div class="card en rtx">${paraHTML(r.x)}</div>
+      <div class="q en" style="text-align:left;font-size:19px;margin:8px 0">${esc(r.title)}</div>${r.gl ? `<div class="gls">${r.gl.map(([e, ar]) => `<span><b class="en">${esc(e)}</b> ${esc(ar)}</span>`).join("")}</div>` : ""}<div class="card en rtx">${paraHTML(r.x)}</div>
       <p class="tiny">اقرأ النص مرة واحدة بتركيز. سيبقى ظاهراً فوق كل سؤال.</p>`;
     footContinue(pf, "إلى الأسئلة");
   },
@@ -1467,7 +1469,7 @@ Object.assign(STEP, {
     const r = s.r, q = s.q;
     mcqUI(pb, pf, `<details class="rbox" ${s.k === 0 ? "open" : ""}><summary>${ic("book")} النص: ${esc(r.title)}</summary><div class="en rtx">${paraHTML(r.x)}</div></details>
       <div class="kicker">سؤال ${s.k + 1} من ${r.q.length}</div><div class="q en" style="text-align:left;font-size:18px">${esc(q.q)}</div>`,
-      q.o.map(o => `<span class="en">${esc(o)}</span>`), q.a, fmt(q.why));
+      (s.ord = s.ord || shuffle(q.o.map((_, i) => i))).map(i => `<span class="en">${esc(q.o[i])}</span>`), s.ord.indexOf(q.a), fmt(q.why));
   },
   speed(s, pb, pf) {
     const r = s.r, n = wordsIn(r.x);
@@ -1634,6 +1636,39 @@ async function renderListen() {
    ${!lsOpen("mid") || !lsOpen("hard") ? `<button class="linkbtn small" id="lsskip" style="margin:10px auto;display:block">أعرف مستواي: افتح كل الدرجات</button>` : ""}</div>` + nav("practice");
   app.querySelectorAll("[data-lsgo]").forEach(b => b.onclick = () => startListen(b.dataset.lsgo, b.dataset.t));
   if ($("#lsskip")) $("#lsskip").onclick = () => { S.lsSkip = { mid: 1, hard: 1 }; save(); renderListen(); };
+}
+
+/* ---------------- reading ladder: easy -> mid -> hard (data/reading.json + Complete the Words) ---------------- */
+const RDLV = { easy: "intro", mid: "mid", hard: "adv" };
+const RDTYPE = { cw: ["أكمل الكلمات", "Complete the Words"], daily: ["نصوص الحياة اليومية", "Read in Daily Life"], academic: ["نصوص أكاديمية", "Academic Passage"] };
+const rdBest = lv => ((S.rdb || {})[lv]) || 0;
+const rdOpen = lv => lv === "easy" || (lv === "mid" ? rdBest("easy") >= PASS : rdBest("mid") >= PASS) || !!(S.rdSkip || {})[lv];
+function rdPassage(r, out) { out.push({ t: "rtext", r }); r.q.forEach((q, k) => out.push({ t: "rq", r, q, k })); }
+function rdSteps(lv, type) {
+  const L = RDLV[lv], out = [];
+  if (!type) { out.push({ t: "cw", lv: L }); rdPassage(pickRead(L, "daily"), out); rdPassage(pickRead(L, "academic"), out); return out; }
+  if (type === "cw") { for (let k = 0; k < 3; k++) out.push({ t: "cw", lv: L }); return out; }
+  const a = pickRead(L, type), b = pickRead(L, type); rdPassage(a, out); if (b.id !== a.id) rdPassage(b, out); return out;
+}
+async function startReadLad(lv, type) {
+  await loadRead(); if (!rdOpen(lv)) return toast(`أكمل ${LVA[lv === "hard" ? "mid" : "easy"]} بنسبة ${PASS}% أولاً`);
+  startPlayer({ kind: "readlad", lv, steps: [...rdSteps(lv, type), { t: "done", readlad: lv }], graded: true });
+}
+async function renderReadLad() {
+  if (!READ) { app.innerHTML = topbar("القراءة") + `<div class="screen"><div class="card" style="text-align:center">يجهّز النصوص…</div></div>` + nav("practice"); await loadRead(); if (route !== "read") return; }
+  const cnt = (lv, t) => t === "cw" ? "فقرات متجددة" : `${READ.filter(r => r.lv === RDLV[lv] && r.kind === t).length} نصوص`;
+  const card = lv => { const open = rdOpen(lv), b = rdBest(lv);
+    return `<div class="lscard ${open ? "" : "locked"}" style="--lc:${LVC[lv]}"><div class="row" style="justify-content:space-between"><b>${open ? "" : ic("lock") + " "}${LVA[lv]}</b><span class="tiny">${b ? `أفضل نتيجة ${b}%${b >= PASS ? " ✓" : ""}` : open ? "لم تبدأ بعد" : `يُفتح بعد ${PASS}% في ${LVA[lv === "hard" ? "mid" : "easy"]}`}</span></div>
+     <p class="small muted" style="margin:6px 0 10px">${{ easy: "نصوص قصيرة (60 إلى 110 كلمة) بكلمات سهلة، ومعاني الكلمات الصعبة بالعربي فوق النص.", mid: "رسائل وإعلانات أطول، ونصوص أكاديمية قصيرة، وأسئلة استنتاج.", hard: "نصوص أكاديمية مثل الاختبار، وأسئلة المفردات والهدف و«ما عدا»." }[lv]}</p>
+     <button class="btn ${open ? "pri" : "sec"}" data-rdgo="${lv}" ${open ? "" : "disabled"}>${ic("play")} تمرين مختلط (${LVA[lv]})</button>
+     <div class="lsg">${Object.entries(RDTYPE).map(([t, [ar]]) => `<button data-rdgo="${lv}" data-t="${t}" ${open ? "" : "disabled"}><b>${ar}</b><span class="tiny">${cnt(lv, t)}</span></button>`).join("")}</div></div>`; };
+  app.innerHTML = topbar("القراءة") + `<div class="screen"><a href="#practice" class="back">${ic("back")} التدريب</a>
+   <div class="hero" style="--lvc:#F79009"><div class="lbl"><span class="pill">3 أنواع مثل اختبار 2026</span></div><h2 style="margin-top:12px">القراءة من السهل إلى الصعب</h2>
+   <div class="lbl" style="margin-top:6px">التمرين المختلط: إكمال كلمات + نص يومي + نص أكاديمي. ${PASS}% تفتح الدرجة التالية.</div></div>
+   ${["easy", "mid", "hard"].map(card).join("")}
+   ${!rdOpen("mid") || !rdOpen("hard") ? `<button class="linkbtn small" id="rdskip" style="margin:10px auto;display:block">أعرف مستواي: افتح كل الدرجات</button>` : ""}</div>` + nav("practice");
+  app.querySelectorAll("[data-rdgo]").forEach(b => b.onclick = () => startReadLad(b.dataset.rdgo, b.dataset.t));
+  if ($("#rdskip")) $("#rdskip").onclick = () => { S.rdSkip = { mid: 1, hard: 1 }; save(); renderReadLad(); };
 }
 
 /* ---------------- AI assistant (Claude Haiku 5.5 via Supabase Edge Function) ---------------- */

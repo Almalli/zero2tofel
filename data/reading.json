@@ -1,65 +1,1382 @@
 [
- {"id":"i1","lv":"intro","kind":"daily","title":"Library Hours Notice",
-  "x":"Notice to all students: During the winter break, the main library will change its hours. From December 20 to January 5, the library will open at 10 a.m. and close at 4 p.m. It will be closed on weekends. Students who need to return books can use the drop box next to the front door at any time. The computer lab on the second floor will stay closed until classes start again. If you need help with research during the break, you can send a message to the library staff through the university website. Normal hours will return on January 6. We wish you a restful break.",
-  "q":[
-   {"q":"What is the main purpose of this notice?","o":["To explain new library rules for borrowing books","To tell students about changed library hours during the break","To announce that the library will close permanently","To invite students to a research workshop"],"a":1,"why":"الإعلان كله عن تغيّر مواعيد المكتبة في العطلة. الخيارات الأخرى تفاصيل غير مذكورة أو خاطئة."},
-   {"q":"How can students return books on a Saturday during the break?","o":["They cannot return books until January 6","They can give them to the staff on the second floor","They can use the drop box next to the front door","They can send them through the university website"],"a":2,"why":"النص يقول إن صندوق الإرجاع بجانب الباب متاح «في أي وقت»، والمكتبة مغلقة في عطلة نهاية الأسبوع."},
-   {"q":"What can be inferred about the computer lab?","o":["It will open on January 6 at the earliest","It is open only on weekends","It is located next to the front door","It will offer research help during the break"],"a":0,"why":"المعمل يبقى مغلقاً حتى تبدأ الدراسة من جديد، والمواعيد العادية تعود في 6 يناير. هذا استنتاج من جملتين معاً."}]},
- {"id":"i2","lv":"intro","kind":"daily","title":"Email from a Professor",
-  "x":"Dear students, I am writing to let you know that our class on Thursday will not meet in Room 214. The room is being painted this week, so we will meet in the Science Building, Room 105, instead. The class will start at the usual time, 9:30 a.m. Please remember to bring your lab notebooks, because we will start the new experiment that day. If you were absent last week, please read Chapter 4 before Thursday, since we will not have time to review it in class. I will also post the slides from last week online this evening. Thank you, and see you on Thursday. Professor Lane",
-  "q":[
-   {"q":"Why is the class moving to a different room?","o":["The professor wants a larger room","The usual room is being painted","The Science Building is closer","The experiment needs special equipment"],"a":1,"why":"السبب مكتوب صراحة: الغرفة 214 تُطلى هذا الأسبوع."},
-   {"q":"What should students who missed last week's class do?","o":["Meet the professor at 9:30 a.m.","Bring their lab notebooks to Room 214","Read Chapter 4 before Thursday","Email the professor for the slides"],"a":2,"why":"الأستاذ يطلب ممن غاب أن يقرأ الفصل 4 قبل الخميس لأنه لن يراجعه في الصف."},
-   {"q":"The word \"usual\" in the email is closest in meaning to","o":["normal","early","new","late"],"a":0,"why":"usual تعني المعتاد، أي normal. الصف يبدأ في وقته المعتاد 9:30."}]},
- {"id":"i3","lv":"intro","kind":"daily","title":"Campus Gym Update",
-  "x":"The campus fitness center has good news for all members. Starting next Monday, the center will stay open until 11 p.m. on weekdays, two hours later than before. Many students asked for this change because they study in the evening. In addition, three new yoga classes will be offered on Tuesday and Thursday nights. These classes are free for members, but space is limited to twenty people, so you must sign up at the front desk. Please note that the swimming pool will keep its old hours and will still close at 9 p.m. Members must show their student ID card each time they enter the building.",
-  "q":[
-   {"q":"Why did the fitness center change its hours?","o":["The swimming pool needed repairs","Many students study in the evening","New yoga teachers were hired","The building was too crowded in the morning"],"a":1,"why":"النص يقول إن كثيراً من الطلاب طلبوا التغيير لأنهم يدرسون مساءً."},
-   {"q":"What must students do to join a yoga class?","o":["Pay a small fee","Arrive before 9 p.m.","Sign up at the front desk","Bring twenty friends"],"a":2,"why":"الحصص مجانية للأعضاء لكن العدد محدود بعشرين، فيجب التسجيل في مكتب الاستقبال."},
-   {"q":"Which of the following is NOT true according to the notice?","o":["The center will close at 11 p.m. on weekdays","The swimming pool will close at 11 p.m.","Members must show their ID card","Yoga classes are on Tuesday and Thursday"],"a":1,"why":"المسبح يحتفظ بمواعيده القديمة ويغلق 9 مساءً، لا 11. سؤال NOT يطلب الجملة الخاطئة."}]},
- {"id":"m1","lv":"mid","kind":"academic","title":"Green Roofs in Cities",
-  "x":"In many large cities, building owners are covering their roofs with soil and plants. These green roofs may look like small gardens, but they offer practical benefits that go far beyond appearance. One important benefit is temperature control. Dark roofs absorb a great deal of heat from the sun, which makes buildings hotter in summer and increases the need for air conditioning. Plants, in contrast, shade the roof and release water into the air, a process that cools the surrounding area. As a result, buildings with green roofs often use less energy during hot months.\n\nGreen roofs also help cities manage rainwater. When heavy rain falls on hard surfaces such as concrete and asphalt, the water runs quickly into drains, which can become overloaded and cause flooding. A green roof works like a sponge: the soil holds a large part of the rain and releases it slowly. This reduces the pressure on the drainage system during storms.\n\nHowever, green roofs are not suitable for every building. Wet soil is heavy, so the roof must be strong enough to carry the extra weight. Older buildings may need expensive repairs before a garden can be added. Green roofs also require regular care, including watering in dry periods and removing unwanted plants. For these reasons, some cities offer financial support to owners who choose to install them.",
-  "q":[
-   {"q":"What is the passage mainly about?","o":["The history of gardening in large cities","The benefits and limitations of green roofs","Why dark roofs are popular in cities","How to build a strong roof for an old building"],"a":1,"why":"الفقرتان الأوليان عن الفوائد، والثالثة عن العيوب. الفكرة الرئيسية تجمع الاثنين."},
-   {"q":"According to paragraph 1, how do plants cool a building?","o":["By reflecting all sunlight back into space","By shading the roof and releasing water into the air","By reducing the number of windows","By making the roof lighter"],"a":1,"why":"النص يذكر سببين: الظل، وإطلاق الماء في الهواء."},
-   {"q":"Why does the author compare a green roof to a sponge?","o":["To show that it is soft to walk on","To explain that it holds rain and releases it slowly","To suggest that it must be replaced often","To describe its color after a storm"],"a":1,"why":"التشبيه يوضح الفكرة التي بعده مباشرة: التربة تحتفظ بالمطر وتطلقه ببطء."},
-   {"q":"Why do some cities offer financial support for green roofs?","o":["Because green roofs are required by law","Because the roofs can be costly to install and maintain","Because plants are expensive to buy in cities","Because older buildings cannot have green roofs"],"a":1,"why":"\"For these reasons\" تعود إلى التكاليف المذكورة: إصلاح المباني القديمة والعناية المستمرة."}]},
- {"id":"m2","lv":"mid","kind":"academic","title":"How Honeybees Share Information",
-  "x":"Honeybees live in large groups called colonies, and the survival of a colony depends on finding enough food. When a worker bee discovers a good source of flowers, it returns to the hive and shares this information with other bees. Remarkably, it does so through movement rather than sound.\n\nIf the flowers are close to the hive, the bee performs what scientists call a round dance. It moves in small circles, which tells other bees that food is nearby, although it does not show the exact direction. If the food is farther away, the bee performs a waggle dance. In this dance, the bee runs in a straight line while shaking its body from side to side, then circles back and repeats the movement many times.\n\nThe waggle dance contains surprisingly precise information. The angle of the straight run, compared with the vertical direction of the honeycomb, shows the direction of the food in relation to the sun. The length of the run is linked to distance: a longer waggle run means the flowers are farther from the hive. Other bees follow the dancer closely, learn the message, and then fly out to find the food themselves.\n\nThe Austrian scientist Karl von Frisch studied this behavior for many years, and his research helped him win a Nobel Prize in 1973.",
-  "q":[
-   {"q":"According to the passage, what does the round dance tell other bees?","o":["The exact direction of the food","That food is close to the hive","That the colony is in danger","How many flowers there are"],"a":1,"why":"الرقصة الدائرية تعني أن الطعام قريب، والنص يقول إنها لا تحدد الاتجاه بدقة."},
-   {"q":"In the waggle dance, what does the angle of the straight run show?","o":["The distance to the food","The number of bees needed","The direction of the food relative to the sun","The type of flowers found"],"a":2,"why":"الزاوية مقارنةً بالاتجاه العمودي تبين اتجاه الطعام بالنسبة للشمس. أما المسافة فطول الجري."},
-   {"q":"The word \"precise\" in paragraph 3 is closest in meaning to","o":["exact","simple","strange","limited"],"a":0,"why":"precise تعني دقيق، أي exact. والفقرة تشرح كم هي دقيقة المعلومات في الرقصة."},
-   {"q":"Why does the author mention Karl von Frisch?","o":["To show that the behavior was studied seriously by a famous scientist","To argue that bees can hear sounds","To explain how honeycomb is built","To compare bees with other insects"],"a":0,"why":"ذكره يدعم أهمية هذا الاكتشاف: عالم درسه سنوات وفاز بجائزة نوبل."}]},
- {"id":"m3","lv":"mid","kind":"academic","title":"The Value of Taking Notes by Hand",
-  "x":"Many students today bring laptops to lectures and type their notes. Typing is fast, so a student can record almost every word a professor says. At first, this seems like a clear advantage. However, several studies suggest that taking notes by hand may lead to better understanding.\n\nThe reason is related to speed. Because writing by hand is slower, students cannot copy every sentence. Instead, they must listen carefully, decide what is important, and put the main ideas into their own words. This mental work helps them process the information more deeply. Students who type, on the other hand, often copy the lecture word for word without thinking much about its meaning.\n\nIn some experiments, students who wrote by hand performed better on questions that required them to explain concepts, even though students who typed had written more notes. The difference was smaller on questions that simply asked for facts.\n\nThis does not mean that laptops are useless. Typed notes are easier to organize, search, and share, and some students with certain needs depend on them. The important point is not the tool itself but the way it is used. Students who type can still benefit if they summarize ideas instead of recording everything.",
-  "q":[
-   {"q":"Why can handwriting lead to better understanding, according to the passage?","o":["Handwritten notes are longer","Students must choose and rephrase the main ideas","Professors speak more slowly to students who write","Paper is easier to organize than a laptop"],"a":1,"why":"لأن الكتابة باليد أبطأ، يضطر الطالب أن يختار المهم ويعيد صياغته، وهذا يعمّق الفهم."},
-   {"q":"What did the experiments show about students who typed?","o":["They wrote fewer notes","They did worse on all types of questions","They did worse mainly on questions about concepts","They could not answer factual questions"],"a":2,"why":"الفرق كان في أسئلة شرح المفاهيم، وكان أصغر في أسئلة الحقائق، رغم أنهم كتبوا ملاحظات أكثر."},
-   {"q":"What is the author's view of laptops in class?","o":["They should be banned from lectures","They are useful if students summarize instead of copying","They are always better than paper","They help only students who type slowly"],"a":1,"why":"الفقرة الأخيرة: المهم طريقة الاستخدام لا الأداة. التلخيص يجعل الكتابة بالحاسوب مفيدة."},
-   {"q":"The phrase \"word for word\" in paragraph 2 means","o":["exactly as spoken","in a different language","very quickly","with many mistakes"],"a":0,"why":"word for word تعني حرفياً، أي كما قيلت تماماً."}]},
- {"id":"a1","lv":"adv","kind":"academic","title":"Urban Heat Islands",
-  "x":"On a hot summer afternoon, the center of a large city can be several degrees warmer than the countryside around it. This phenomenon, known as the urban heat island effect, has been observed in cities across the world, and it has become an important concern for planners as urban populations continue to grow.\n\nSeveral factors contribute to the effect. First, cities replace natural surfaces such as soil, grass, and trees with materials like asphalt, concrete, and brick. These materials absorb large amounts of solar energy during the day and release it slowly at night, which is why the temperature difference between cities and rural areas is often greatest after sunset. Second, the loss of vegetation reduces evapotranspiration, the process by which plants release water vapor that cools the air. Third, human activity itself produces heat: vehicles, factories, and air conditioners all add warmth to the urban environment. Finally, tall buildings placed close together can trap heat and block winds that would otherwise carry it away.\n\nThe consequences extend beyond discomfort. Higher temperatures increase the demand for electricity, particularly for cooling, which can place stress on power systems during heat waves. Warm air can also speed up the chemical reactions that form ground-level ozone, a pollutant that irritates the lungs. Most seriously, extreme heat is linked to illness and death, especially among elderly people and those without access to air conditioning.\n\nCities have begun to respond in a variety of ways. Some paint roofs and pavements in light colors so that they reflect more sunlight. Others plant trees along streets, create parks, or encourage green roofs. Researchers note, however, that no single strategy is sufficient. The most effective plans combine several approaches and are adapted to the climate and structure of each particular city.",
-  "q":[
-   {"q":"According to paragraph 2, why is the temperature difference often greatest after sunset?","o":["Cars are used more at night","City materials release stored heat slowly at night","Plants stop releasing water vapor in the evening","Winds become stronger in rural areas at night"],"a":1,"why":"الأسفلت والخرسانة تمتص الحرارة نهاراً وتطلقها ببطء ليلاً، ولهذا يكون الفرق أكبر بعد الغروب."},
-   {"q":"The word \"vegetation\" in paragraph 2 is closest in meaning to","o":["buildings","plants","water","weather"],"a":1,"why":"vegetation تعني الغطاء النباتي. والجملة نفسها تشرح أن النباتات تطلق بخار الماء."},
-   {"q":"Which of the following is NOT mentioned as a cause of the urban heat island effect?","o":["Heat from vehicles and air conditioners","Tall buildings that block wind","Increased rainfall in cities","Replacing soil and grass with concrete"],"a":2,"why":"الأمطار لم تُذكر سبباً. الأسباب الأربعة: المواد، وقلة النباتات، والنشاط البشري، والمباني العالية."},
-   {"q":"Why does the author mention ground-level ozone in paragraph 3?","o":["To give an example of a health-related consequence of higher temperatures","To explain how cities reduce heat","To show that rural areas are more polluted","To describe a cause of the heat island effect"],"a":0,"why":"الأوزون مثال على نتيجة تتجاوز الإزعاج: الحرارة تسرّع تكوينه، وهو يهيّج الرئتين."},
-   {"q":"What can be inferred about strategies to reduce urban heat?","o":["Light-colored roofs alone solve the problem","Every city should use exactly the same plan","Combining several methods suited to local conditions works best","Planting trees is the least effective method"],"a":2,"why":"الفقرة الأخيرة: لا توجد استراتيجية واحدة كافية، والأفضل الجمع بين عدة طرق تناسب كل مدينة."}]},
- {"id":"a2","lv":"adv","kind":"academic","title":"Coral Reefs Under Pressure",
-  "x":"Coral reefs cover only a very small part of the ocean floor, yet they support a remarkable share of marine life. Thousands of species of fish, mollusks, and other organisms depend on reefs for food and shelter. Reefs also protect coastlines by reducing the force of waves, and they support fishing and tourism industries in many countries.\n\nA coral reef is built by tiny animals called coral polyps. Each polyp produces a hard skeleton of calcium carbonate, and over long periods these skeletons accumulate to form large structures. Many reef-building corals live in a close partnership with microscopic algae that live inside their tissues. The algae use sunlight to produce food through photosynthesis and share much of this food with the coral. In return, the coral provides the algae with a protected environment. The algae also give many corals their bright colors.\n\nThis partnership is sensitive to temperature. When ocean water becomes unusually warm for an extended period, corals become stressed and expel the algae. Without them, the corals lose their color and appear white, an event known as coral bleaching. Bleached corals are not immediately dead, and if water temperatures return to normal fairly quickly, the algae can return and the corals may recover. However, if the stress continues, the corals may starve and die.\n\nScientists have observed that bleaching events have become more frequent and widespread in recent decades, a trend they connect to rising ocean temperatures. Other pressures, such as pollution, overfishing, and damage from coastal development, can make reefs less able to recover. Efforts to protect reefs therefore include reducing local threats, creating marine protected areas, and, in some places, growing young corals in nurseries and replanting them on damaged reefs.",
-  "q":[
-   {"q":"According to paragraph 2, what do the algae provide to the coral?","o":["A hard skeleton","Protection from waves","Food produced through photosynthesis","Calcium carbonate"],"a":2,"why":"الطحالب تصنع الغذاء بالبناء الضوئي وتشارك الشعاب جزءاً كبيراً منه. والهيكل يصنعه البوليب نفسه."},
-   {"q":"What happens during coral bleaching?","o":["Corals grow faster and become white","Stressed corals expel the algae and lose their color","Algae produce too much food for the corals","Polyps build new skeletons"],"a":1,"why":"الحرارة الطويلة تجعل المرجان يطرد الطحالب، فيفقد لونه ويبدو أبيض."},
-   {"q":"Which of the following can be inferred from paragraph 3?","o":["All bleached corals die within days","Bleaching can sometimes be reversed","Algae cannot live in warm water at all","Corals change color every summer"],"a":1,"why":"النص يقول إن المرجان المبيّض ليس ميتاً فوراً، وقد يتعافى إذا عادت الحرارة إلى طبيعتها بسرعة."},
-   {"q":"The word \"expel\" in paragraph 3 is closest in meaning to","o":["push out","feed","hide","attract"],"a":0,"why":"expel تعني يطرد، أي push out."},
-   {"q":"Why does the author mention pollution and overfishing in paragraph 4?","o":["To list the main causes of bleaching","To show other factors that reduce reefs' ability to recover","To argue that rising temperatures are not important","To explain how reefs protect coastlines"],"a":1,"why":"هذه ضغوط إضافية تجعل الشعاب أقل قدرة على التعافي، والسبب الرئيس للتبييض بقي ارتفاع الحرارة."}]},
- {"id":"a3","lv":"adv","kind":"academic","title":"The Power of Default Options",
-  "x":"When people make decisions, economists traditionally assumed that they carefully compare the available choices and select the one that best serves their interests. Research in behavioral economics, however, has shown that the way choices are presented can strongly influence what people decide. One of the clearest examples of this influence is the power of default options.\n\nA default is the choice that takes effect automatically if a person does nothing. Consider retirement savings plans offered by employers. In some companies, workers must actively sign up to join the plan; in others, workers are enrolled automatically but are free to leave at any time. In principle, the outcome should be the same, since employees in both systems have identical options. In practice, studies have found that participation is much higher when enrollment is automatic.\n\nResearchers have proposed several explanations. One is simple inertia: changing a default requires time and effort, so many people postpone the decision indefinitely. Another is that people may interpret the default as a recommendation, assuming that whoever designed the system chose the option that is most sensible. A third explanation involves loss aversion, the tendency to feel losses more strongly than equivalent gains; once a default is established, giving it up can feel like a loss.\n\nBecause defaults are so powerful, they raise ethical questions. Supporters argue that well-chosen defaults can help people achieve goals they already hold, such as saving for the future, without removing their freedom to choose. Critics respond that defaults can also be designed to benefit companies rather than individuals, for example by automatically renewing subscriptions that customers no longer use. Many researchers therefore emphasize transparency: people should be able to see the default clearly and change it easily.",
-  "q":[
-   {"q":"What is the main idea of the passage?","o":["Economists have always understood how people make decisions","Default options strongly influence choices and raise ethical questions","Retirement plans should never be automatic","Loss aversion is the only reason people accept defaults"],"a":1,"why":"النص يشرح قوة الخيار الافتراضي وأسبابها، ثم الأسئلة الأخلاقية حوله. الخيار 4 خاطئ لأن النص يذكر ثلاثة تفسيرات."},
-   {"q":"According to paragraph 2, why is the difference in participation surprising?","o":["Employees in both systems have the same options","Automatic enrollment is illegal in some places","Workers in the first system earn more money","Most workers do not want to save"],"a":0,"why":"«In principle, the outcome should be the same»: الخيارات متطابقة في النظامين، ومع ذلك اختلفت المشاركة."},
-   {"q":"The word \"inertia\" in paragraph 3 is closest in meaning to","o":["a tendency not to act or change","a strong desire to save","careful planning","a feeling of loss"],"a":0,"why":"الجملة نفسها تشرحها: التغيير يحتاج جهداً فيؤجّل الناس القرار. inertia = الميل إلى عدم الفعل."},
-   {"q":"Which explanation suggests that people trust the person who designed the system?","o":["Inertia","Loss aversion","Seeing the default as a recommendation","Transparency"],"a":2,"why":"التفسير الثاني: يفترض الناس أن من صمّم النظام اختار الأنسب، فيعدّون الافتراضي توصية."},
-   {"q":"Why does the author mention automatically renewing subscriptions?","o":["As an example of a default that may benefit a company more than the customer","To show that defaults always help people save","To explain the concept of loss aversion","To describe how retirement plans work"],"a":0,"why":"هذا مثال يستشهد به المنتقدون: افتراضي مصمم لمصلحة الشركة لا الفرد."}]}
+{
+"id": "i1",
+"lv": "intro",
+"kind": "daily",
+"title": "Library Hours Notice",
+"x": "Notice to all students: During the winter break, the main library will change its hours. From December 20 to January 5, the library will open at 10 a.m. and close at 4 p.m. It will be closed on weekends. Students who need to return books can use the drop box next to the front door at any time. The computer lab on the second floor will stay closed until classes start again. If you need help with research during the break, you can send a message to the library staff through the university website. Normal hours will return on January 6. We wish you a restful break.",
+"q": [
+{
+"q": "What is the main purpose of this notice?",
+"o": [
+"To explain new library rules for borrowing books",
+"To tell students about changed library hours during the break",
+"To announce that the library will close permanently",
+"To invite students to a research workshop"
+],
+"a": 1,
+"why": "الإعلان كله عن تغيّر مواعيد المكتبة في العطلة. الخيارات الأخرى تفاصيل غير مذكورة أو خاطئة."
+},
+{
+"q": "How can students return books on a Saturday during the break?",
+"o": [
+"They cannot return books until January 6",
+"They can give them to the staff on the second floor",
+"They can use the drop box next to the front door",
+"They can send them through the university website"
+],
+"a": 2,
+"why": "النص يقول إن صندوق الإرجاع بجانب الباب متاح «في أي وقت»، والمكتبة مغلقة في عطلة نهاية الأسبوع."
+},
+{
+"q": "What can be inferred about the computer lab?",
+"o": [
+"It will open on January 6 at the earliest",
+"It is open only on weekends",
+"It is located next to the front door",
+"It will offer research help during the break"
+],
+"a": 0,
+"why": "المعمل يبقى مغلقاً حتى تبدأ الدراسة من جديد، والمواعيد العادية تعود في 6 يناير. هذا استنتاج من جملتين معاً."
+}
+],
+"gl": [
+[
+"winter break",
+"عطلة الشتاء"
+],
+[
+"drop box",
+"صندوق الإرجاع"
+],
+[
+"staff",
+"الموظفون"
+],
+[
+"normal hours",
+"المواعيد المعتادة"
+]
+]
+},
+{
+"id": "i2",
+"lv": "intro",
+"kind": "daily",
+"title": "Email from a Professor",
+"x": "Dear students, I am writing to let you know that our class on Thursday will not meet in Room 214. The room is being painted this week, so we will meet in the Science Building, Room 105, instead. The class will start at the usual time, 9:30 a.m. Please remember to bring your lab notebooks, because we will start the new experiment that day. If you were absent last week, please read Chapter 4 before Thursday, since we will not have time to review it in class. I will also post the slides from last week online this evening. Thank you, and see you on Thursday. Professor Lane",
+"q": [
+{
+"q": "Why is the class moving to a different room?",
+"o": [
+"The professor wants a larger room",
+"The usual room is being painted",
+"The Science Building is closer",
+"The experiment needs special equipment"
+],
+"a": 1,
+"why": "السبب مكتوب صراحة: الغرفة 214 تُطلى هذا الأسبوع."
+},
+{
+"q": "What should students who missed last week's class do?",
+"o": [
+"Meet the professor at 9:30 a.m.",
+"Bring their lab notebooks to Room 214",
+"Read Chapter 4 before Thursday",
+"Email the professor for the slides"
+],
+"a": 2,
+"why": "الأستاذ يطلب ممن غاب أن يقرأ الفصل 4 قبل الخميس لأنه لن يراجعه في الصف."
+},
+{
+"q": "The word \"usual\" in the email is closest in meaning to",
+"o": [
+"normal",
+"early",
+"new",
+"late"
+],
+"a": 0,
+"why": "usual تعني المعتاد، أي normal. الصف يبدأ في وقته المعتاد 9:30."
+}
+]
+},
+{
+"id": "i3",
+"lv": "intro",
+"kind": "daily",
+"title": "Campus Gym Update",
+"x": "The campus fitness center has good news for all members. Starting next Monday, the center will stay open until 11 p.m. on weekdays, two hours later than before. Many students asked for this change because they study in the evening. In addition, three new yoga classes will be offered on Tuesday and Thursday nights. These classes are free for members, but space is limited to twenty people, so you must sign up at the front desk. Please note that the swimming pool will keep its old hours and will still close at 9 p.m. Members must show their student ID card each time they enter the building.",
+"q": [
+{
+"q": "Why did the fitness center change its hours?",
+"o": [
+"The swimming pool needed repairs",
+"Many students study in the evening",
+"New yoga teachers were hired",
+"The building was too crowded in the morning"
+],
+"a": 1,
+"why": "النص يقول إن كثيراً من الطلاب طلبوا التغيير لأنهم يدرسون مساءً."
+},
+{
+"q": "What must students do to join a yoga class?",
+"o": [
+"Pay a small fee",
+"Arrive before 9 p.m.",
+"Sign up at the front desk",
+"Bring twenty friends"
+],
+"a": 2,
+"why": "الحصص مجانية للأعضاء لكن العدد محدود بعشرين، فيجب التسجيل في مكتب الاستقبال."
+},
+{
+"q": "Which of the following is NOT true according to the notice?",
+"o": [
+"The center will close at 11 p.m. on weekdays",
+"The swimming pool will close at 11 p.m.",
+"Members must show their ID card",
+"Yoga classes are on Tuesday and Thursday"
+],
+"a": 1,
+"why": "المسبح يحتفظ بمواعيده القديمة ويغلق 9 مساءً، لا 11. سؤال NOT يطلب الجملة الخاطئة."
+}
+]
+},
+{
+"id": "m1",
+"lv": "mid",
+"kind": "academic",
+"title": "Green Roofs in Cities",
+"x": "In many large cities, building owners are covering their roofs with soil and plants. These green roofs may look like small gardens, but they offer practical benefits that go far beyond appearance. One important benefit is temperature control. Dark roofs absorb a great deal of heat from the sun, which makes buildings hotter in summer and increases the need for air conditioning. Plants, in contrast, shade the roof and release water into the air, a process that cools the surrounding area. As a result, buildings with green roofs often use less energy during hot months.\n\nGreen roofs also help cities manage rainwater. When heavy rain falls on hard surfaces such as concrete and asphalt, the water runs quickly into drains, which can become overloaded and cause flooding. A green roof works like a sponge: the soil holds a large part of the rain and releases it slowly. This reduces the pressure on the drainage system during storms.\n\nHowever, green roofs are not suitable for every building. Wet soil is heavy, so the roof must be strong enough to carry the extra weight. Older buildings may need expensive repairs before a garden can be added. Green roofs also require regular care, including watering in dry periods and removing unwanted plants. For these reasons, some cities offer financial support to owners who choose to install them.",
+"q": [
+{
+"q": "What is the passage mainly about?",
+"o": [
+"The history of gardening in large cities",
+"The benefits and limitations of green roofs",
+"Why dark roofs are popular in cities",
+"How to build a strong roof for an old building"
+],
+"a": 1,
+"why": "الفقرتان الأوليان عن الفوائد، والثالثة عن العيوب. الفكرة الرئيسية تجمع الاثنين."
+},
+{
+"q": "According to paragraph 1, how do plants cool a building?",
+"o": [
+"By reflecting all sunlight back into space",
+"By shading the roof and releasing water into the air",
+"By reducing the number of windows",
+"By making the roof lighter"
+],
+"a": 1,
+"why": "النص يذكر سببين: الظل، وإطلاق الماء في الهواء."
+},
+{
+"q": "Why does the author compare a green roof to a sponge?",
+"o": [
+"To show that it is soft to walk on",
+"To explain that it holds rain and releases it slowly",
+"To suggest that it must be replaced often",
+"To describe its color after a storm"
+],
+"a": 1,
+"why": "التشبيه يوضح الفكرة التي بعده مباشرة: التربة تحتفظ بالمطر وتطلقه ببطء."
+},
+{
+"q": "Why do some cities offer financial support for green roofs?",
+"o": [
+"Because green roofs are required by law",
+"Because the roofs can be costly to install and maintain",
+"Because plants are expensive to buy in cities",
+"Because older buildings cannot have green roofs"
+],
+"a": 1,
+"why": "\"For these reasons\" تعود إلى التكاليف المذكورة: إصلاح المباني القديمة والعناية المستمرة."
+}
+]
+},
+{
+"id": "m2",
+"lv": "mid",
+"kind": "academic",
+"title": "How Honeybees Share Information",
+"x": "Honeybees live in large groups called colonies, and the survival of a colony depends on finding enough food. When a worker bee discovers a good source of flowers, it returns to the hive and shares this information with other bees. Remarkably, it does so through movement rather than sound.\n\nIf the flowers are close to the hive, the bee performs what scientists call a round dance. It moves in small circles, which tells other bees that food is nearby, although it does not show the exact direction. If the food is farther away, the bee performs a waggle dance. In this dance, the bee runs in a straight line while shaking its body from side to side, then circles back and repeats the movement many times.\n\nThe waggle dance contains surprisingly precise information. The angle of the straight run, compared with the vertical direction of the honeycomb, shows the direction of the food in relation to the sun. The length of the run is linked to distance: a longer waggle run means the flowers are farther from the hive. Other bees follow the dancer closely, learn the message, and then fly out to find the food themselves.\n\nThe Austrian scientist Karl von Frisch studied this behavior for many years, and his research helped him win a Nobel Prize in 1973.",
+"q": [
+{
+"q": "According to the passage, what does the round dance tell other bees?",
+"o": [
+"The exact direction of the food",
+"That food is close to the hive",
+"That the colony is in danger",
+"How many flowers there are"
+],
+"a": 1,
+"why": "الرقصة الدائرية تعني أن الطعام قريب، والنص يقول إنها لا تحدد الاتجاه بدقة."
+},
+{
+"q": "In the waggle dance, what does the angle of the straight run show?",
+"o": [
+"The distance to the food",
+"The number of bees needed",
+"The direction of the food relative to the sun",
+"The type of flowers found"
+],
+"a": 2,
+"why": "الزاوية مقارنةً بالاتجاه العمودي تبين اتجاه الطعام بالنسبة للشمس. أما المسافة فطول الجري."
+},
+{
+"q": "The word \"precise\" in paragraph 3 is closest in meaning to",
+"o": [
+"exact",
+"simple",
+"strange",
+"limited"
+],
+"a": 0,
+"why": "precise تعني دقيق، أي exact. والفقرة تشرح كم هي دقيقة المعلومات في الرقصة."
+},
+{
+"q": "Why does the author mention Karl von Frisch?",
+"o": [
+"To show that the behavior was studied seriously by a famous scientist",
+"To argue that bees can hear sounds",
+"To explain how honeycomb is built",
+"To compare bees with other insects"
+],
+"a": 0,
+"why": "ذكره يدعم أهمية هذا الاكتشاف: عالم درسه سنوات وفاز بجائزة نوبل."
+}
+]
+},
+{
+"id": "m3",
+"lv": "mid",
+"kind": "academic",
+"title": "The Value of Taking Notes by Hand",
+"x": "Many students today bring laptops to lectures and type their notes. Typing is fast, so a student can record almost every word a professor says. At first, this seems like a clear advantage. However, several studies suggest that taking notes by hand may lead to better understanding.\n\nThe reason is related to speed. Because writing by hand is slower, students cannot copy every sentence. Instead, they must listen carefully, decide what is important, and put the main ideas into their own words. This mental work helps them process the information more deeply. Students who type, on the other hand, often copy the lecture word for word without thinking much about its meaning.\n\nIn some experiments, students who wrote by hand performed better on questions that required them to explain concepts, even though students who typed had written more notes. The difference was smaller on questions that simply asked for facts.\n\nThis does not mean that laptops are useless. Typed notes are easier to organize, search, and share, and some students with certain needs depend on them. The important point is not the tool itself but the way it is used. Students who type can still benefit if they summarize ideas instead of recording everything.",
+"q": [
+{
+"q": "Why can handwriting lead to better understanding, according to the passage?",
+"o": [
+"Handwritten notes are longer",
+"Students must choose and rephrase the main ideas",
+"Professors speak more slowly to students who write",
+"Paper is easier to organize than a laptop"
+],
+"a": 1,
+"why": "لأن الكتابة باليد أبطأ، يضطر الطالب أن يختار المهم ويعيد صياغته، وهذا يعمّق الفهم."
+},
+{
+"q": "What did the experiments show about students who typed?",
+"o": [
+"They wrote fewer notes",
+"They did worse on all types of questions",
+"They did worse mainly on questions about concepts",
+"They could not answer factual questions"
+],
+"a": 2,
+"why": "الفرق كان في أسئلة شرح المفاهيم، وكان أصغر في أسئلة الحقائق، رغم أنهم كتبوا ملاحظات أكثر."
+},
+{
+"q": "What is the author's view of laptops in class?",
+"o": [
+"They should be banned from lectures",
+"They are useful if students summarize instead of copying",
+"They are always better than paper",
+"They help only students who type slowly"
+],
+"a": 1,
+"why": "الفقرة الأخيرة: المهم طريقة الاستخدام لا الأداة. التلخيص يجعل الكتابة بالحاسوب مفيدة."
+},
+{
+"q": "The phrase \"word for word\" in paragraph 2 means",
+"o": [
+"exactly as spoken",
+"in a different language",
+"very quickly",
+"with many mistakes"
+],
+"a": 0,
+"why": "word for word تعني حرفياً، أي كما قيلت تماماً."
+}
+]
+},
+{
+"id": "a1",
+"lv": "adv",
+"kind": "academic",
+"title": "Urban Heat Islands",
+"x": "On a hot summer afternoon, the center of a large city can be several degrees warmer than the countryside around it. This phenomenon, known as the urban heat island effect, has been observed in cities across the world, and it has become an important concern for planners as urban populations continue to grow.\n\nSeveral factors contribute to the effect. First, cities replace natural surfaces such as soil, grass, and trees with materials like asphalt, concrete, and brick. These materials absorb large amounts of solar energy during the day and release it slowly at night, which is why the temperature difference between cities and rural areas is often greatest after sunset. Second, the loss of vegetation reduces evapotranspiration, the process by which plants release water vapor that cools the air. Third, human activity itself produces heat: vehicles, factories, and air conditioners all add warmth to the urban environment. Finally, tall buildings placed close together can trap heat and block winds that would otherwise carry it away.\n\nThe consequences extend beyond discomfort. Higher temperatures increase the demand for electricity, particularly for cooling, which can place stress on power systems during heat waves. Warm air can also speed up the chemical reactions that form ground-level ozone, a pollutant that irritates the lungs. Most seriously, extreme heat is linked to illness and death, especially among elderly people and those without access to air conditioning.\n\nCities have begun to respond in a variety of ways. Some paint roofs and pavements in light colors so that they reflect more sunlight. Others plant trees along streets, create parks, or encourage green roofs. Researchers note, however, that no single strategy is sufficient. The most effective plans combine several approaches and are adapted to the climate and structure of each particular city.",
+"q": [
+{
+"q": "According to paragraph 2, why is the temperature difference often greatest after sunset?",
+"o": [
+"Cars are used more at night",
+"City materials release stored heat slowly at night",
+"Plants stop releasing water vapor in the evening",
+"Winds become stronger in rural areas at night"
+],
+"a": 1,
+"why": "الأسفلت والخرسانة تمتص الحرارة نهاراً وتطلقها ببطء ليلاً، ولهذا يكون الفرق أكبر بعد الغروب."
+},
+{
+"q": "The word \"vegetation\" in paragraph 2 is closest in meaning to",
+"o": [
+"buildings",
+"plants",
+"water",
+"weather"
+],
+"a": 1,
+"why": "vegetation تعني الغطاء النباتي. والجملة نفسها تشرح أن النباتات تطلق بخار الماء."
+},
+{
+"q": "Which of the following is NOT mentioned as a cause of the urban heat island effect?",
+"o": [
+"Heat from vehicles and air conditioners",
+"Tall buildings that block wind",
+"Increased rainfall in cities",
+"Replacing soil and grass with concrete"
+],
+"a": 2,
+"why": "الأمطار لم تُذكر سبباً. الأسباب الأربعة: المواد، وقلة النباتات، والنشاط البشري، والمباني العالية."
+},
+{
+"q": "Why does the author mention ground-level ozone in paragraph 3?",
+"o": [
+"To give an example of a health-related consequence of higher temperatures",
+"To explain how cities reduce heat",
+"To show that rural areas are more polluted",
+"To describe a cause of the heat island effect"
+],
+"a": 0,
+"why": "الأوزون مثال على نتيجة تتجاوز الإزعاج: الحرارة تسرّع تكوينه، وهو يهيّج الرئتين."
+},
+{
+"q": "What can be inferred about strategies to reduce urban heat?",
+"o": [
+"Light-colored roofs alone solve the problem",
+"Every city should use exactly the same plan",
+"Combining several methods suited to local conditions works best",
+"Planting trees is the least effective method"
+],
+"a": 2,
+"why": "الفقرة الأخيرة: لا توجد استراتيجية واحدة كافية، والأفضل الجمع بين عدة طرق تناسب كل مدينة."
+}
+]
+},
+{
+"id": "a2",
+"lv": "adv",
+"kind": "academic",
+"title": "Coral Reefs Under Pressure",
+"x": "Coral reefs cover only a very small part of the ocean floor, yet they support a remarkable share of marine life. Thousands of species of fish, mollusks, and other organisms depend on reefs for food and shelter. Reefs also protect coastlines by reducing the force of waves, and they support fishing and tourism industries in many countries.\n\nA coral reef is built by tiny animals called coral polyps. Each polyp produces a hard skeleton of calcium carbonate, and over long periods these skeletons accumulate to form large structures. Many reef-building corals live in a close partnership with microscopic algae that live inside their tissues. The algae use sunlight to produce food through photosynthesis and share much of this food with the coral. In return, the coral provides the algae with a protected environment. The algae also give many corals their bright colors.\n\nThis partnership is sensitive to temperature. When ocean water becomes unusually warm for an extended period, corals become stressed and expel the algae. Without them, the corals lose their color and appear white, an event known as coral bleaching. Bleached corals are not immediately dead, and if water temperatures return to normal fairly quickly, the algae can return and the corals may recover. However, if the stress continues, the corals may starve and die.\n\nScientists have observed that bleaching events have become more frequent and widespread in recent decades, a trend they connect to rising ocean temperatures. Other pressures, such as pollution, overfishing, and damage from coastal development, can make reefs less able to recover. Efforts to protect reefs therefore include reducing local threats, creating marine protected areas, and, in some places, growing young corals in nurseries and replanting them on damaged reefs.",
+"q": [
+{
+"q": "According to paragraph 2, what do the algae provide to the coral?",
+"o": [
+"A hard skeleton",
+"Protection from waves",
+"Food produced through photosynthesis",
+"Calcium carbonate"
+],
+"a": 2,
+"why": "الطحالب تصنع الغذاء بالبناء الضوئي وتشارك الشعاب جزءاً كبيراً منه. والهيكل يصنعه البوليب نفسه."
+},
+{
+"q": "What happens during coral bleaching?",
+"o": [
+"Corals grow faster and become white",
+"Stressed corals expel the algae and lose their color",
+"Algae produce too much food for the corals",
+"Polyps build new skeletons"
+],
+"a": 1,
+"why": "الحرارة الطويلة تجعل المرجان يطرد الطحالب، فيفقد لونه ويبدو أبيض."
+},
+{
+"q": "Which of the following can be inferred from paragraph 3?",
+"o": [
+"All bleached corals die within days",
+"Bleaching can sometimes be reversed",
+"Algae cannot live in warm water at all",
+"Corals change color every summer"
+],
+"a": 1,
+"why": "النص يقول إن المرجان المبيّض ليس ميتاً فوراً، وقد يتعافى إذا عادت الحرارة إلى طبيعتها بسرعة."
+},
+{
+"q": "The word \"expel\" in paragraph 3 is closest in meaning to",
+"o": [
+"push out",
+"feed",
+"hide",
+"attract"
+],
+"a": 0,
+"why": "expel تعني يطرد، أي push out."
+},
+{
+"q": "Why does the author mention pollution and overfishing in paragraph 4?",
+"o": [
+"To list the main causes of bleaching",
+"To show other factors that reduce reefs' ability to recover",
+"To argue that rising temperatures are not important",
+"To explain how reefs protect coastlines"
+],
+"a": 1,
+"why": "هذه ضغوط إضافية تجعل الشعاب أقل قدرة على التعافي، والسبب الرئيس للتبييض بقي ارتفاع الحرارة."
+}
+]
+},
+{
+"id": "a3",
+"lv": "adv",
+"kind": "academic",
+"title": "The Power of Default Options",
+"x": "When people make decisions, economists traditionally assumed that they carefully compare the available choices and select the one that best serves their interests. Research in behavioral economics, however, has shown that the way choices are presented can strongly influence what people decide. One of the clearest examples of this influence is the power of default options.\n\nA default is the choice that takes effect automatically if a person does nothing. Consider retirement savings plans offered by employers. In some companies, workers must actively sign up to join the plan; in others, workers are enrolled automatically but are free to leave at any time. In principle, the outcome should be the same, since employees in both systems have identical options. In practice, studies have found that participation is much higher when enrollment is automatic.\n\nResearchers have proposed several explanations. One is simple inertia: changing a default requires time and effort, so many people postpone the decision indefinitely. Another is that people may interpret the default as a recommendation, assuming that whoever designed the system chose the option that is most sensible. A third explanation involves loss aversion, the tendency to feel losses more strongly than equivalent gains; once a default is established, giving it up can feel like a loss.\n\nBecause defaults are so powerful, they raise ethical questions. Supporters argue that well-chosen defaults can help people achieve goals they already hold, such as saving for the future, without removing their freedom to choose. Critics respond that defaults can also be designed to benefit companies rather than individuals, for example by automatically renewing subscriptions that customers no longer use. Many researchers therefore emphasize transparency: people should be able to see the default clearly and change it easily.",
+"q": [
+{
+"q": "What is the main idea of the passage?",
+"o": [
+"Economists have always understood how people make decisions",
+"Default options strongly influence choices and raise ethical questions",
+"Retirement plans should never be automatic",
+"Loss aversion is the only reason people accept defaults"
+],
+"a": 1,
+"why": "النص يشرح قوة الخيار الافتراضي وأسبابها، ثم الأسئلة الأخلاقية حوله. الخيار 4 خاطئ لأن النص يذكر ثلاثة تفسيرات."
+},
+{
+"q": "According to paragraph 2, why is the difference in participation surprising?",
+"o": [
+"Employees in both systems have the same options",
+"Automatic enrollment is illegal in some places",
+"Workers in the first system earn more money",
+"Most workers do not want to save"
+],
+"a": 0,
+"why": "«In principle, the outcome should be the same»: الخيارات متطابقة في النظامين، ومع ذلك اختلفت المشاركة."
+},
+{
+"q": "The word \"inertia\" in paragraph 3 is closest in meaning to",
+"o": [
+"a tendency not to act or change",
+"a strong desire to save",
+"careful planning",
+"a feeling of loss"
+],
+"a": 0,
+"why": "الجملة نفسها تشرحها: التغيير يحتاج جهداً فيؤجّل الناس القرار. inertia = الميل إلى عدم الفعل."
+},
+{
+"q": "Which explanation suggests that people trust the person who designed the system?",
+"o": [
+"Inertia",
+"Loss aversion",
+"Seeing the default as a recommendation",
+"Transparency"
+],
+"a": 2,
+"why": "التفسير الثاني: يفترض الناس أن من صمّم النظام اختار الأنسب، فيعدّون الافتراضي توصية."
+},
+{
+"q": "Why does the author mention automatically renewing subscriptions?",
+"o": [
+"As an example of a default that may benefit a company more than the customer",
+"To show that defaults always help people save",
+"To explain the concept of loss aversion",
+"To describe how retirement plans work"
+],
+"a": 0,
+"why": "هذا مثال يستشهد به المنتقدون: افتراضي مصمم لمصلحة الشركة لا الفرد."
+}
+]
+},
+{
+"id": "i4",
+"lv": "intro",
+"kind": "daily",
+"title": "A Message from Your Roommate",
+"gl": [
+[
+"laundry",
+"الغسيل"
+],
+[
+"charger",
+"الشاحن"
+],
+[
+"borrow",
+"يستعير"
+],
+[
+"key",
+"مفتاح"
+]
+],
+"x": "Hi Sam, I am going home for the weekend, and I will come back on Sunday night. I left my phone charger on your desk because you asked to borrow it. Please do not lock the door from the inside, because I forgot my key. Also, can you take my laundry out of the machine downstairs at 6 p.m.? Thanks a lot! — Omar",
+"q": [
+{
+"q": "Why is Omar writing this message?",
+"o": [
+"To invite Sam to his home",
+"To ask Sam for some small favors",
+"To complain about the noise",
+"To return Sam's key"
+],
+"a": 1,
+"why": "عمر يطلب من سام أشياء صغيرة: لا يقفل الباب، ويُخرج الغسيل. هذا هو الهدف."
+},
+{
+"q": "Why should Sam not lock the door from the inside?",
+"o": [
+"Omar forgot his key",
+"The lock is broken",
+"Omar's family is visiting",
+"The laundry room is downstairs"
+],
+"a": 0,
+"why": "الجملة تقول: because I forgot my key، أي أن عمر نسي مفتاحه."
+},
+{
+"q": "What will Sam probably do at 6 p.m.?",
+"o": [
+"Charge his phone",
+"Go home for the weekend",
+"Take Omar's clothes out of the machine",
+"Call Omar"
+],
+"a": 2,
+"why": "عمر طلب: take my laundry out of the machine at 6 p.m."
+}
+]
+},
+{
+"id": "i5",
+"lv": "intro",
+"kind": "daily",
+"title": "Cafeteria Menu Change",
+"gl": [
+[
+"vegetarian",
+"نباتي"
+],
+[
+"option",
+"خيار"
+],
+[
+"available",
+"متوفر"
+],
+[
+"discount",
+"خصم"
+]
+],
+"x": "Starting next Monday, the student cafeteria will have a new lunch menu. Every day there will be one vegetarian option and one soup. Fresh fruit will be available at the front counter for one dollar. Students who bring their own cup will get a ten percent discount on coffee and tea. Breakfast hours will not change. If you have ideas for new dishes, please write them on the card next to the cash register.",
+"q": [
+{
+"q": "What is this notice mainly about?",
+"o": [
+"A new breakfast time",
+"Changes to the lunch menu",
+"The price of a new cup",
+"A cooking class for students"
+],
+"a": 1,
+"why": "النص يبدأ بـ new lunch menu وكل التفاصيل عنه. أما مواعيد الفطور فلن تتغير."
+},
+{
+"q": "How can students pay less for coffee?",
+"o": [
+"By coming before lunch",
+"By buying fresh fruit",
+"By bringing their own cup",
+"By writing a card"
+],
+"a": 2,
+"why": "خصم 10% لمن يحضر كوبه الخاص: bring their own cup."
+},
+{
+"q": "Where can students share ideas for new food?",
+"o": [
+"On a card near the cash register",
+"On the university website",
+"At the front counter",
+"In an email to the manager"
+],
+"a": 0,
+"why": "النص يقول: write them on the card next to the cash register."
+}
+]
+},
+{
+"id": "i6",
+"lv": "intro",
+"kind": "academic",
+"title": "Why Do We Yawn?",
+"gl": [
+[
+"yawn",
+"يتثاءب"
+],
+[
+"scientist",
+"عالِم"
+],
+[
+"cool down",
+"يبرّد"
+],
+[
+"contagious",
+"معدٍ / ينتقل"
+]
+],
+"x": "Everyone yawns, but scientists still do not fully understand why. One old idea says that we yawn to get more oxygen. However, studies show that people do not yawn more when the air has less oxygen. A newer idea says that yawning helps to cool down the brain. When we yawn, we take in a lot of cool air, and this may help the brain work better.\n\nYawning is also contagious. If you see another person yawn, you will often yawn too. Some researchers think this shows that humans feel connected to the people around them.",
+"q": [
+{
+"q": "What does the passage say about the oxygen idea?",
+"o": [
+"It is the best explanation",
+"Studies do not support it",
+"It was proven last year",
+"It explains contagious yawning"
+],
+"a": 1,
+"why": "النص يقول إن الدراسات لم تجد زيادة في التثاؤب عند نقص الأكسجين، أي أنها لا تدعم هذه الفكرة."
+},
+{
+"q": "According to the newer idea, why do we yawn?",
+"o": [
+"To sleep faster",
+"To feel connected",
+"To cool down the brain",
+"To breathe less air"
+],
+"a": 2,
+"why": "الفكرة الأحدث: yawning helps to cool down the brain."
+},
+{
+"q": "What does 'contagious' mean in this passage?",
+"o": [
+"Dangerous",
+"Passing from one person to another",
+"Very loud",
+"Happening only at night"
+],
+"a": 1,
+"why": "المثال بعدها يوضح المعنى: إذا رأيت شخصاً يتثاءب ستتثاءب أنت أيضاً، أي أنه ينتقل من شخص لآخر."
+}
+]
+},
+{
+"id": "i7",
+"lv": "intro",
+"kind": "academic",
+"title": "The Camel's Hump",
+"gl": [
+[
+"hump",
+"سنام"
+],
+[
+"store",
+"يخزّن"
+],
+[
+"fat",
+"دهون"
+],
+[
+"desert",
+"صحراء"
+]
+],
+"x": "Many people believe that a camel stores water in its hump. This is not true. The hump is full of fat, not water. When a camel cannot find food, its body uses this fat for energy. That is why the hump becomes smaller when the camel is hungry.\n\nCamels are still excellent at living in the desert. They can drink more than one hundred liters of water in a few minutes. They also lose very little water, because their bodies do not sweat much, even in hot weather.",
+"q": [
+{
+"q": "What is inside a camel's hump?",
+"o": [
+"Water",
+"Fat",
+"Food from the desert",
+"Muscle"
+],
+"a": 1,
+"why": "النص يصحح الفكرة الشائعة: The hump is full of fat, not water."
+},
+{
+"q": "Why does the hump become smaller?",
+"o": [
+"The camel drinks too much",
+"The weather is very hot",
+"The camel uses the fat when it has no food",
+"The camel is getting older"
+],
+"a": 2,
+"why": "عندما لا يجد الجمل طعاماً يستخدم جسمه الدهون، فيصغر السنام."
+},
+{
+"q": "Which of these helps camels live in the desert?",
+"o": [
+"They sweat a lot",
+"They drink only small amounts",
+"They lose very little water",
+"They store water in their hump"
+],
+"a": 2,
+"why": "النص يقول إنها تفقد القليل من الماء لأنها لا تتعرّق كثيراً."
+}
+]
+},
+{
+"id": "i8",
+"lv": "intro",
+"kind": "academic",
+"title": "How a Rainbow Forms",
+"gl": [
+[
+"sunlight",
+"ضوء الشمس"
+],
+[
+"raindrop",
+"قطرة مطر"
+],
+[
+"bend",
+"ينحني / يكسر"
+],
+[
+"behind",
+"خلف"
+]
+],
+"x": "A rainbow appears when sunlight passes through drops of rain. Sunlight looks white, but it is really a mix of many colors. When light enters a raindrop, it bends, and each color bends a little differently. Because of this, the colors separate and we see red, orange, yellow, green, blue, and violet.\n\nTo see a rainbow, you must stand with the sun behind you and the rain in front of you. This is why rainbows are often seen in the late afternoon, after a short storm.",
+"q": [
+{
+"q": "What is sunlight made of, according to the passage?",
+"o": [
+"Only white light",
+"A mix of many colors",
+"Small drops of water",
+"Red and blue light only"
+],
+"a": 1,
+"why": "النص يقول: it is really a mix of many colors."
+},
+{
+"q": "Why do the colors separate in a raindrop?",
+"o": [
+"Each color bends differently",
+"The raindrop is very cold",
+"The sun is too strong",
+"The colors are different sizes"
+],
+"a": 0,
+"why": "كل لون ينحني بشكل مختلف قليلاً: each color bends a little differently."
+},
+{
+"q": "Where should the sun be when you look at a rainbow?",
+"o": [
+"In front of you",
+"Above the rain",
+"Behind you",
+"Under the clouds"
+],
+"a": 2,
+"why": "يجب أن تكون الشمس خلفك والمطر أمامك."
+}
+]
+},
+{
+"id": "m4",
+"lv": "mid",
+"kind": "daily",
+"title": "Email: Group Project Meeting",
+"x": "Hi everyone,\n\nThanks for your quick replies about our marketing project. Since three of us have classes on Tuesday afternoon, let's move our meeting to Wednesday at 4 p.m. in study room B on the third floor of the library. I have already reserved it for two hours.\n\nBefore the meeting, please read the case study that Professor Lin posted online and bring at least two ideas for our presentation. Daniel, could you also bring the survey results you collected last week? We need them for the second part of the report.\n\nIf you cannot come, let me know by Tuesday night so we can share the notes with you.\n\nBest,\nMaria",
+"q": [
+{
+"q": "Why did Maria change the meeting day?",
+"o": [
+"The library was closed on Tuesday",
+"Most of the group had classes on Tuesday",
+"Professor Lin asked her to",
+"Daniel was sick"
+],
+"a": 1,
+"why": "السبب: three of us have classes on Tuesday afternoon."
+},
+{
+"q": "What should every member bring to the meeting?",
+"o": [
+"The survey results",
+"A printed report",
+"At least two ideas for the presentation",
+"A copy of the case study"
+],
+"a": 2,
+"why": "المطلوب من الجميع: bring at least two ideas. نتائج الاستبيان مطلوبة من دانيال فقط."
+},
+{
+"q": "What can be inferred about Daniel?",
+"o": [
+"He will lead the meeting",
+"He gathered data for the project",
+"He cannot attend on Wednesday",
+"He reserved the study room"
+],
+"a": 1,
+"why": "طلبت منه إحضار survey results you collected، إذن هو من جمع البيانات."
+},
+{
+"q": "What should a member do if they cannot attend?",
+"o": [
+"Tell Maria by Tuesday night",
+"Read the notes in the library",
+"Send ideas to Professor Lin",
+"Book another study room"
+],
+"a": 0,
+"why": "let me know by Tuesday night."
+}
+]
+},
+{
+"id": "m5",
+"lv": "mid",
+"kind": "daily",
+"title": "Job Posting: Bookstore Assistant",
+"x": "The campus bookstore is looking for two part-time assistants for the spring semester. Assistants will help customers find textbooks, organize shelves, and work at the cash register during busy periods. The position requires 10 to 12 hours per week, and shifts can be arranged around class schedules.\n\nApplicants must be current students with at least one year left before graduation. Previous experience in a store is helpful but not required, as full training will be provided during the first week. Pay starts at $15 per hour.\n\nTo apply, send a short CV and a list of the hours you are available to bookstore@university.edu before February 1. Interviews will take place the following week.",
+"q": [
+{
+"q": "Which task is NOT mentioned as part of the job?",
+"o": [
+"Organizing shelves",
+"Ordering new textbooks from publishers",
+"Helping customers find books",
+"Working at the cash register"
+],
+"a": 1,
+"why": "طلب الكتب من الناشرين غير مذكور. الثلاثة الأخرى مذكورة في الفقرة الأولى."
+},
+{
+"q": "Who is eligible to apply?",
+"o": [
+"Any student who will graduate this spring",
+"Only students with store experience",
+"Students with at least a year before graduation",
+"Part-time staff from other stores"
+],
+"a": 2,
+"why": "الشرط: at least one year left before graduation. أما الخبرة فليست شرطاً."
+},
+{
+"q": "Why is previous experience not required?",
+"o": [
+"The job is very easy",
+"Training will be given",
+"The store is not busy",
+"Pay is low"
+],
+"a": 1,
+"why": "full training will be provided during the first week."
+},
+{
+"q": "When will interviews probably happen?",
+"o": [
+"Before February 1",
+"In the first week of the semester",
+"In the week after February 1",
+"During exam week"
+],
+"a": 2,
+"why": "آخر موعد للتقديم 1 فبراير، والمقابلات the following week أي الأسبوع الذي يليه."
+}
+]
+},
+{
+"id": "m6",
+"lv": "mid",
+"kind": "daily",
+"title": "Course Registration Reminder",
+"x": "This is a reminder that registration for summer courses opens on March 10 at 9 a.m. Students should check their registration time in the student portal, because seniors are allowed to register first, followed by juniors and then other students.\n\nPopular courses, especially in business and computer science, usually fill up within a few hours. If a course is full, you can join the waiting list. When a place becomes available, the system will send you an email, and you will have 24 hours to accept it.\n\nPlease make sure you have no unpaid fees on your account. Students with unpaid fees will not be able to register until the payment is complete.",
+"q": [
+{
+"q": "Why should students check the student portal?",
+"o": [
+"To pay their fees",
+"To see their own registration time",
+"To read course descriptions",
+"To find their exam schedule"
+],
+"a": 1,
+"why": "the students should check their registration time in the student portal."
+},
+{
+"q": "What happens when a place opens in a full course?",
+"o": [
+"The student is added automatically",
+"The student receives an email and must accept within a day",
+"The professor calls the student",
+"The course is moved to the fall"
+],
+"a": 1,
+"why": "يصل بريد إلكتروني ولديك 24 ساعة للقبول."
+},
+{
+"q": "What can be inferred about business courses?",
+"o": [
+"They are only for seniors",
+"They are not offered in summer",
+"Many students want to take them",
+"They cost more than other courses"
+],
+"a": 2,
+"why": "تمتلئ خلال ساعات، إذن عليها طلب كبير."
+},
+{
+"q": "What may stop a student from registering?",
+"o": [
+"Being a junior",
+"Having unpaid fees",
+"Joining a waiting list",
+"Registering after 9 a.m."
+],
+"a": 1,
+"why": "Students with unpaid fees will not be able to register."
+}
+]
+},
+{
+"id": "m7",
+"lv": "mid",
+"kind": "daily",
+"title": "City Museum: Visitor Information",
+"x": "The City Museum is open from Tuesday to Sunday, 10 a.m. to 6 p.m., and until 9 p.m. on Thursdays. General admission is free for students with a valid ID, but special exhibitions require a separate ticket, which can be bought online or at the front desk.\n\nLarge bags and backpacks are not allowed in the galleries and must be left in the lockers near the entrance. Photography is permitted in most areas, but the use of flash is not allowed because strong light can damage old paintings.\n\nFree guided tours in English start every day at 11 a.m. and 2 p.m. Groups of more than ten people should book a tour at least one week in advance.",
+"q": [
+{
+"q": "When can visitors stay at the museum until 9 p.m.?",
+"o": [
+"On Tuesdays",
+"On Thursdays",
+"On weekends",
+"Every day"
+],
+"a": 1,
+"why": "until 9 p.m. on Thursdays."
+},
+{
+"q": "What must a student pay for?",
+"o": [
+"General admission",
+"Lockers",
+"Special exhibitions",
+"Guided tours"
+],
+"a": 2,
+"why": "الدخول العام مجاني للطلاب، لكن المعارض الخاصة بتذكرة منفصلة."
+},
+{
+"q": "Why is flash photography not allowed?",
+"o": [
+"It disturbs other visitors",
+"It can harm old paintings",
+"Photos are sold in the shop",
+"Cameras are not allowed at all"
+],
+"a": 1,
+"why": "strong light can damage old paintings."
+},
+{
+"q": "What should a class of 25 students do?",
+"o": [
+"Come only on Thursday",
+"Buy tickets at the front desk",
+"Book a tour a week before",
+"Leave their IDs at the entrance"
+],
+"a": 2,
+"why": "المجموعات أكثر من 10 أشخاص يجب أن تحجز قبل أسبوع على الأقل."
+}
+]
+},
+{
+"id": "m8",
+"lv": "mid",
+"kind": "academic",
+"title": "Why Many Birds Migrate at Night",
+"x": "Every spring and autumn, billions of birds travel long distances between their summer and winter homes. Surprisingly, most small songbirds make these journeys at night. Scientists have suggested several reasons for this behavior.\n\nFirst, the night air is usually cooler and calmer. Flying requires a great deal of energy, and in cool air birds lose less water and do not overheat. Second, flying at night protects small birds from hawks and other predators that hunt during the day. Third, night travel leaves the daytime free for feeding. After landing in the morning, birds can spend the whole day eating to rebuild their energy for the next flight.\n\nHowever, night migration also has risks. Bright lights from cities can confuse birds, causing them to fly in circles or crash into tall buildings. For this reason, some cities now ask building owners to turn off unnecessary lights during migration seasons.",
+"q": [
+{
+"q": "What is the passage mainly about?",
+"o": [
+"How birds find food in winter",
+"Reasons birds travel at night and a danger they face",
+"Why cities have bright lights",
+"The life of hawks"
+],
+"a": 1,
+"why": "النص يشرح أسباب الهجرة الليلية ثم خطر أضواء المدن."
+},
+{
+"q": "According to the passage, how does cool air help birds?",
+"o": [
+"It makes them fly higher",
+"It helps them see predators",
+"They lose less water and avoid overheating",
+"It carries them faster"
+],
+"a": 2,
+"why": "in cool air birds lose less water and do not overheat."
+},
+{
+"q": "Why does the author mention hawks?",
+"o": [
+"To give an example of a daytime predator",
+"To show that hawks migrate too",
+"To compare their speed with songbirds",
+"To explain city lights"
+],
+"a": 0,
+"why": "الصقور مثال على مفترس يصطاد في النهار، فالطيران ليلاً يحمي الطيور الصغيرة منه."
+},
+{
+"q": "What do some cities do to help migrating birds?",
+"o": [
+"Build special shelters",
+"Turn off unnecessary lights",
+"Feed birds in parks",
+"Close tall buildings"
+],
+"a": 1,
+"why": "ask building owners to turn off unnecessary lights."
+}
+]
+},
+{
+"id": "a4",
+"lv": "adv",
+"kind": "daily",
+"title": "Policy Update: Research Travel Grants",
+"x": "The Graduate School has revised its policy for research travel grants, effective for all applications submitted after September 1. Under the previous policy, students could receive up to $1,500 per academic year for any conference, regardless of their role. The new policy distinguishes between active and passive participation: students presenting a paper or poster may now receive up to $2,000, while those attending without presenting are limited to $500.\n\nIn addition, applications must now include a letter from the student's supervisor confirming that the trip is directly related to the student's thesis. Reimbursement will be issued only after original receipts are submitted, and no later than 30 days after the student returns.\n\nThe committee recognizes that these changes may affect students who have already planned trips. Students who registered for a conference before the announcement may apply under the previous rules, provided they include proof of the registration date.",
+"q": [
+{
+"q": "What is the main change in the new policy?",
+"o": [
+"Grants are no longer offered",
+"The amount depends on whether the student presents",
+"Only first-year students can apply",
+"Students must travel within 30 days"
+],
+"a": 1,
+"why": "السياسة الجديدة تفرّق بين من يقدّم ورقة (2000) ومن يحضر فقط (500)."
+},
+{
+"q": "The word 'distinguishes' in the passage is closest in meaning to",
+"o": [
+"combines",
+"separates into different groups",
+"removes",
+"pays for"
+],
+"a": 1,
+"why": "distinguishes between A and B = يفرّق بينهما، أي يقسمهما إلى فئتين."
+},
+{
+"q": "Which document is NOT required under the new policy?",
+"o": [
+"A letter from the supervisor",
+"Original receipts",
+"A copy of the conference paper",
+"Proof of registration date for some students"
+],
+"a": 2,
+"why": "نسخة الورقة غير مطلوبة. خطاب المشرف والإيصالات مطلوبة، وإثبات تاريخ التسجيل مطلوب لمن سجّل قبل الإعلان."
+},
+{
+"q": "A student who will only attend a conference and registered after the announcement can receive at most",
+"o": [
+"$500",
+"$1,500",
+"$2,000",
+"nothing"
+],
+"a": 0,
+"why": "الحضور دون تقديم = 500 دولار حسب القواعد الجديدة، لأنه سجّل بعد الإعلان."
+},
+{
+"q": "Why does the committee allow some students to use the old rules?",
+"o": [
+"The old rules gave more money to everyone",
+"Those students had already made plans before the change",
+"Their supervisors asked for it",
+"The new rules are not ready yet"
+],
+"a": 1,
+"why": "الفقرة الأخيرة: تعترف اللجنة بأن الطلاب الذين خططوا مسبقاً قد يتأثرون."
+}
+]
+},
+{
+"id": "a5",
+"lv": "adv",
+"kind": "daily",
+"title": "Email: Internship Offer",
+"x": "Dear Ms. Haddad,\n\nFollowing your interview last week, I am pleased to offer you a summer internship in our Market Research department. The internship will run for ten weeks, beginning June 3, and you will work closely with our senior analysts on a study of consumer behavior in online retail.\n\nPlease note that this offer is conditional on two items. First, we will need a copy of your most recent academic transcript, as our policy requires interns to maintain a GPA of at least 3.0. Second, you will be asked to sign a confidentiality agreement, since you will have access to client data that cannot be shared outside the company.\n\nAlthough the position is unpaid, we will cover your daily transportation costs, and interns who perform well are frequently considered for full-time positions after graduation. Kindly confirm whether you accept this offer by May 10. If we do not hear from you by then, we may offer the position to another candidate.\n\nSincerely,\nKaren Ruiz, Human Resources",
+"q": [
+{
+"q": "What is the main purpose of this email?",
+"o": [
+"To schedule an interview",
+"To offer an internship and explain its conditions",
+"To reject Ms. Haddad's application",
+"To ask for a reference letter"
+],
+"a": 1,
+"why": "الرسالة تعرض تدريباً وتشرح شروطه."
+},
+{
+"q": "Why must Ms. Haddad sign a confidentiality agreement?",
+"o": [
+"She will work with private client information",
+"She will be paid in cash",
+"The internship is longer than usual",
+"Her GPA is below 3.0"
+],
+"a": 0,
+"why": "since you will have access to client data that cannot be shared."
+},
+{
+"q": "The word 'conditional' is closest in meaning to",
+"o": [
+"final",
+"depending on certain requirements",
+"unexpected",
+"temporary"
+],
+"a": 1,
+"why": "conditional on = مشروط بـ، أي يعتمد على تحقيق شروط."
+},
+{
+"q": "What benefit is mentioned in the email?",
+"o": [
+"A monthly salary",
+"Free housing",
+"Payment for daily transport",
+"A guaranteed full-time job"
+],
+"a": 2,
+"why": "we will cover your daily transportation costs. الوظيفة الدائمة ليست مضمونة بل frequently considered."
+},
+{
+"q": "What can be inferred if Ms. Haddad replies on May 15?",
+"o": [
+"She will start later than June 3",
+"She may lose the internship",
+"She will be paid for the extra days",
+"She must interview again"
+],
+"a": 1,
+"why": "إذا لم ترد قبل 10 مايو قد يُعرض المكان على مرشح آخر."
+}
+]
+},
+{
+"id": "a6",
+"lv": "adv",
+"kind": "daily",
+"title": "Notice: Changes to Housing Contracts",
+"x": "Beginning with the next academic year, the Office of Residential Life will replace the current nine-month housing contract with a full twelve-month contract for all graduate apartments. This change responds to repeated requests from graduate students, many of whom conduct research or teach during the summer and previously had to find temporary housing between May and August.\n\nMonthly rent will remain the same; however, because the contract period is longer, the total annual cost will increase. Students who do not need summer housing may request a shorter contract, but such requests will be approved only if the office can find another tenant for the summer months.\n\nCurrent residents who wish to keep their apartment under the new terms must sign the updated contract by April 15. After this date, any unsigned apartments will be offered to students on the waiting list, which currently includes more than two hundred names.",
+"q": [
+{
+"q": "Why is the housing office making this change?",
+"o": [
+"To reduce the monthly rent",
+"Because many graduate students stay on campus in summer",
+"Because there are fewer graduate students",
+"To build new apartments"
+],
+"a": 1,
+"why": "التغيير استجابة لطلبات طلاب الدراسات العليا الذين يبحثون أو يدرّسون في الصيف."
+},
+{
+"q": "According to the notice, what will happen to the total yearly cost?",
+"o": [
+"It will decrease",
+"It will stay the same",
+"It will increase",
+"It will depend on the apartment size"
+],
+"a": 2,
+"why": "الإيجار الشهري نفسه لكن المدة أطول، فيرتفع المجموع السنوي."
+},
+{
+"q": "Under what condition will a shorter contract be approved?",
+"o": [
+"If the student pays a fee",
+"If another tenant is found for the summer",
+"If the student leaves before May",
+"If the student is on the waiting list"
+],
+"a": 1,
+"why": "approved only if the office can find another tenant for the summer months."
+},
+{
+"q": "Why does the author mention that the waiting list has over two hundred names?",
+"o": [
+"To show that unsigned apartments will be easy to fill",
+"To complain about the lack of housing",
+"To encourage students to join the list",
+"To explain why rent is high"
+],
+"a": 0,
+"why": "يذكر طول القائمة ليبيّن أن الشقق غير الموقّعة ستُعطى لغيرهم بسرعة، فعلى الحاليين التوقيع في الموعد."
+},
+{
+"q": "The word 'conduct' in the passage is closest in meaning to",
+"o": [
+"lead an orchestra",
+"carry out",
+"behave",
+"transport"
+],
+"a": 1,
+"why": "conduct research = يجري / ينفّذ بحثاً."
+}
+]
+},
+{
+"id": "a7",
+"lv": "adv",
+"kind": "academic",
+"title": "Network Effects in Business",
+"x": "In most markets, a product's value to a customer depends mainly on its quality and price. Some products, however, become more valuable as more people use them. Economists call this phenomenon a network effect. The telephone is a classic example: a single telephone is useless, but each additional user increases the number of possible connections for everyone else.\n\nNetwork effects are especially powerful in digital platforms such as social media, online marketplaces, and payment systems. An online marketplace that attracts many sellers becomes more attractive to buyers, and the growing number of buyers, in turn, draws even more sellers. This self-reinforcing cycle can allow one company to dominate a market quickly, a situation sometimes described as 'winner takes all.'\n\nFor this reason, new platforms often accept losses in their early years. They may offer services for free or pay users to join, hoping to reach a critical mass, the point at which the network becomes valuable enough to keep growing by itself. Yet network effects do not guarantee permanent success. If users can easily join several competing platforms at the same time, a practice known as multi-homing, the advantage of the largest network becomes weaker. Moreover, a network that grows too large may suffer from congestion or a decline in quality, which can push users toward smaller alternatives.",
+"q": [
+{
+"q": "What is the main idea of the passage?",
+"o": [
+"Telephones were the first digital platform",
+"Network effects can create strong advantages, but they have limits",
+"New companies should never accept losses",
+"Online marketplaces are better than physical stores"
+],
+"a": 1,
+"why": "النص يشرح أثر الشبكة وقوته ثم يذكر حدوده (multi-homing والازدحام)."
+},
+{
+"q": "Why does the author mention the telephone?",
+"o": [
+"To show that old products have no value",
+"To give a simple example of a network effect",
+"To compare prices of products",
+"To describe the history of communication"
+],
+"a": 1,
+"why": "الهاتف مثال تقليدي (classic example) يوضح الفكرة ببساطة."
+},
+{
+"q": "The phrase 'critical mass' refers to",
+"o": [
+"the largest possible number of users",
+"the point where a network can keep growing on its own",
+"the amount of money a company loses",
+"a group of important customers"
+],
+"a": 1,
+"why": "التعريف موجود في الجملة: the point at which the network becomes valuable enough to keep growing by itself."
+},
+{
+"q": "According to the passage, why does multi-homing weaken a large network's advantage?",
+"o": [
+"Users can use competing platforms at the same time",
+"It makes services more expensive",
+"It causes congestion",
+"It stops new sellers from joining"
+],
+"a": 0,
+"why": "multi-homing = استخدام عدة منصات منافسة في الوقت نفسه، فتضعف ميزة الشبكة الأكبر."
+},
+{
+"q": "Which of the following is NOT mentioned as a strategy or risk related to network effects?",
+"o": [
+"Offering services for free",
+"Paying users to join",
+"Government regulation of large platforms",
+"Decline in quality as the network grows"
+],
+"a": 2,
+"why": "تنظيم الحكومة غير مذكور. الثلاثة الأخرى مذكورة في الفقرة الأخيرة."
+}
+]
+},
+{
+"id": "a8",
+"lv": "adv",
+"kind": "academic",
+"title": "The Beginnings of Writing",
+"x": "Writing is often considered one of humanity's most important inventions, yet it did not begin as a way to record stories or ideas. The earliest known writing system appeared in Mesopotamia, in present-day Iraq, around 3200 BCE, and its original purpose was largely economic. As cities grew and trade expanded, temple administrators needed a reliable method to track quantities of grain, livestock, and other goods.\n\nBefore true writing developed, people in the region used small clay tokens of different shapes to represent items. A cone might stand for a measure of grain, while a cylinder represented an animal. Over time, these tokens were sealed inside clay envelopes, and their shapes were pressed onto the outside so that the contents could be checked without breaking the envelope. Scholars believe that these impressions gradually replaced the tokens themselves, leading to marks drawn directly on flat clay tablets.\n\nThe resulting script, known as cuneiform, was written with a cut reed that produced wedge-shaped marks. At first, its signs were pictures of objects, but they slowly became more abstract and began to represent sounds as well as things. This shift was crucial: once signs could stand for sounds, writing could express names, laws, and eventually literature. Within a few centuries, a tool designed for counting sheep had become capable of recording the complex thoughts of an entire civilization.",
+"q": [
+{
+"q": "According to the passage, why was writing first developed in Mesopotamia?",
+"o": [
+"To record religious stories",
+"To keep track of goods and trade",
+"To teach children in schools",
+"To write laws for kings"
+],
+"a": 1,
+"why": "الغرض الأول كان اقتصادياً: track quantities of grain, livestock, and other goods."
+},
+{
+"q": "What was the purpose of pressing token shapes onto clay envelopes?",
+"o": [
+"To decorate the envelopes",
+"To check the contents without opening them",
+"To make the envelopes stronger",
+"To show the owner's name"
+],
+"a": 1,
+"why": "so that the contents could be checked without breaking the envelope."
+},
+{
+"q": "The word 'abstract' in the passage is closest in meaning to",
+"o": [
+"less like real pictures",
+"more colorful",
+"more difficult to write",
+"older"
+],
+"a": 0,
+"why": "الرموز بدأت صوراً للأشياء ثم صارت أقل شبهاً بها: أي مجرّدة."
+},
+{
+"q": "Why was the change to signs representing sounds important?",
+"o": [
+"It made tablets cheaper",
+"It allowed writing to express names, laws, and literature",
+"It replaced the use of reeds",
+"It helped count sheep faster"
+],
+"a": 1,
+"why": "This shift was crucial: once signs could stand for sounds, writing could express names, laws, and literature."
+},
+{
+"q": "What can be inferred from the last sentence of the passage?",
+"o": [
+"Writing was invented by shepherds",
+"Writing grew far beyond its original simple purpose",
+"Counting sheep was the main use of cuneiform for centuries",
+"Literature appeared before economic records"
+],
+"a": 1,
+"why": "الجملة تقارن بين أداة لعدّ الأغنام وأداة تسجّل أفكار حضارة كاملة: تطوّرت الكتابة كثيراً عن هدفها الأول."
+}
+]
+}
 ]

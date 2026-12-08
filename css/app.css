@@ -659,3 +659,7 @@ body.has-timer .p-body{padding-top:72px} body.has-timer #app{padding-top:68px}
 .lsg button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;border:0;background:var(--surface-2);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;text-align:start}
 .lsg button b{font-weight:600}
 .lsg button:disabled{opacity:.5;cursor:default}
+/* reading ladder: Arabic glossary chips above easy texts */
+.gls{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.gls span{background:var(--surface-2);border-radius:999px;padding:4px 10px;font-size:13px}
+.gls b{font-weight:600;margin-inline-end:4px}
