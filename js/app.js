@@ -221,7 +221,7 @@ function render() {
   if (!booted) return;
   if (needAuth()) return renderAuth();
   if (!S.tourOffered && r !== "welcome") { renderWelcome(); return; }
-  const map = { home: renderHome, plan: renderPlan, path: () => renderPath(a), review: renderReview, practice: renderPractice, task: () => renderTask(a), listen: renderListen, read: renderReadLad, speak: renderSpeak, day: () => renderDay(a), grammar: renderGrammar, rule: () => renderRule(a), profile: renderProfile, words: renderWords, scores: renderScores };
+  const map = { home: renderHome, plan: renderPlan, path: () => renderPath(a), review: renderReview, practice: renderPractice, task: () => renderTask(a), listen: renderListen, read: renderReadLad, speak: renderSpeak, write: renderWriteLad, day: () => renderDay(a), grammar: renderGrammar, rule: () => renderRule(a), profile: renderProfile, words: renderWords, scores: renderScores };
   try { (map[r] || renderHome)(); } catch (e) { console.error(e); app.innerHTML = `<div class="screen"><div class="card">حدث خطأ في هذه الصفحة. <a href="#home">ارجع إلى الرئيسية</a></div></div>` + nav(r); }
   window.scrollTo(0, 0);
   try { firstTip(r || "home"); } catch (e) {}
@@ -719,6 +719,7 @@ function footCheck(pf, check, disabled = true) {
 const PRAISE = ["أحسنت!", "ممتاز!", "رائع!", "إجابة صحيحة!"];
 function feedback(pf, ok, msg = "") {
   P.total++; if (ok) { P.right++; P.xp += 2; } else { logMistake(P.steps[P.i]); save(false); }
+  if (P.kind === "writelad") wlUpdate();
   if (ok && P.kind === "recap") { const st = P.steps[P.i]; if (st && st.fromMistake) { const L = dayLog(P.date); L.fixed = (L.fixed || 0) + 1; } }
   pf.className = "p-foot";
   pf.innerHTML = `<div class="sheet ${ok ? "ok" : "bad"}"><div class="fb ${ok ? "ok" : "bad"}"><span class="ic">${ic(ok ? "check" : "x")}</span><div>${ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : "ليست صحيحة"}${msg ? `<small>${msg}</small>` : ""}</div></div><button class="btn ${ok ? "ok" : "bad"}" id="nx">متابعة</button></div>`;
@@ -887,6 +888,7 @@ const STEP = {
     else if (P.kind === "quiz") { S.quizzes[s.quiz] = Math.max(S.quizzes[s.quiz] || 0, acc); title = acc >= 70 ? "نجحت في اختبار الفصل!" : "أنهيت اختبار الفصل"; sub = acc < 70 ? `<p class="muted">راجع كلمات الفصل وقواعده، ثم أعد الاختبار.</p>` : ""; }
     else if (P.kind === "prac") { pracMark(s.prac, P.total || P.self != null ? acc : null); if (P.total || P.self != null) skillLog(({ cw: "R", dl: "R", ap: "R", cr: "L", cv: "L", an: "L", tk: "L", bas: "W", em: "W", ad: "W", lr: "S", iv: "S" })[s.prac], acc); title = "أنهيت التمرين!"; }
     else if (P.kind === "rule") { S.rules[s.rid] = Math.max(S.rules[s.rid] || 0, acc); title = "أنهيت تمارين القاعدة!"; }
+    else if (P.kind === "writelad") { const lv = s.writelad, prev = wrBest(lv); (S.wrb = S.wrb || {})[lv] = Math.max(prev, acc); skillLog("W", acc); const nx = lv === "easy" ? "mid" : lv === "mid" ? "hard" : null; title = acc >= PASS ? (nx && prev < PASS ? `أحسنت! فُتحت الكتابة ${LVA[nx]}` : "أحسنت!") : `حصلت على ${acc}%، والمطلوب ${PASS}% لفتح الدرجة التالية`; }
     else if (P.kind === "speak") { const lv = s.speak, prev = spBest(lv); (S.spb = S.spb || {})[lv] = Math.max(prev, acc); skillLog("S", acc); const nx = lv === "easy" ? "mid" : lv === "mid" ? "hard" : null; title = acc >= PASS ? (nx && prev < PASS ? `أحسنت! فُتحت المحادثة ${LVA[nx]}` : "أحسنت!") : `حصلت على ${acc}%، والمطلوب ${PASS}% لفتح الدرجة التالية`; }
     else if (P.kind === "readlad") { const lv = s.readlad, prev = rdBest(lv); (S.rdb = S.rdb || {})[lv] = Math.max(prev, acc); skillLog("R", acc); const nx = lv === "easy" ? "mid" : lv === "mid" ? "hard" : null; title = acc >= PASS ? (nx && prev < PASS ? `أحسنت! فُتحت القراءة ${LVA[nx]}` : "أحسنت!") : `حصلت على ${acc}%، والمطلوب ${PASS}% لفتح الدرجة التالية`; }
     else if (P.kind === "listen") { const lv = s.listen, prev = lsBest(lv); (S.lsb = S.lsb || {})[lv] = Math.max(prev, acc); skillLog("L", acc); const nx = lv === "easy" ? "mid" : lv === "mid" ? "hard" : null; title = acc >= PASS ? (nx && prev < PASS ? `أحسنت! فُتح الاستماع ${LVA[nx]}` : "أحسنت!") : `حصلت على ${acc}%، والمطلوب ${PASS}% لفتح الدرجة التالية`; }
@@ -1196,6 +1198,15 @@ const TASKS = [
   { k: "iv", sec: "S", en: "Take an Interview", ar: "المقابلة", act: "iv" },
 ];
 const SECS = { R: ["القراءة", "#2E90FA", "book"], L: ["الاستماع", "#12B76A", "vol"], W: ["الكتابة", "#9B5DE5", "edit"], S: ["المحادثة", "#F0567A", "mic"] };
+const LADDERS = [["L", "lsb", "listen"], ["R", "rdb", "read"], ["S", "spb", "speak"], ["W", "wrb", "write"]];
+function ladderGridHTML() {
+  return `<div class="lgrid">${LADDERS.map(([k, key, route]) => {
+    const [name, c, icn] = SECS[k], b = S[key] || {}, lv = ["easy", "mid", "hard"], cur = lv.find(l => (b[l] || 0) < PASS);
+    const line = !Object.keys(b).length ? "ابدأ من السهل" : !cur ? "أنهيت كل الدرجات ✓" : `الآن: ${LVA[cur]}${b[cur] ? ` · ${b[cur]}%` : ""}`;
+    return `<a class="lgc" href="#${route}" style="--c:${c}"><div class="row" style="gap:8px"><span class="ib2" style="--c:${c}">${ic(icn)}</span><b>${name}</b></div>
+      <div class="lsegs">${lv.map(l => `<i class="${(b[l] || 0) >= PASS ? "on" : (b[l] ? "half" : "")}" title="${LVA[l]}"></i>`).join("")}</div>
+      <span class="tiny">${line}</span></a>`; }).join("")}</div>`;
+}
 const LISTEN_LINKS = [["TOEFLMock", "https://www.toeflmocktests.com/practice-tests/listening/"], ["Test Ninjas", "https://test-ninjas.com/toefl-practice-questions"]];
 const cardFor = t => (D.prac.cards || []).find(c => norm(c.en).startsWith(norm(t.en).slice(0, 18)) || norm(t.en).startsWith(norm(c.en).slice(0, 18)));
 const pracDone = k => (S.prac && S.prac[k] && S.prac[k].n) || 0;
@@ -1204,12 +1215,12 @@ function pracMark(k, score) { S.prac = S.prac || {}; const p = S.prac[k] || (S.p
 function renderPractice() {
   const groups = Object.entries(SECS).map(([s, [name, c, icn]]) => `<div class="sec-h">${name}</div><div class="card list">${TASKS.filter(t => t.sec === s).map(t => `<a class="it" href="#task/${t.k}"><span class="ib2" style="--c:${c}">${ic(icn)}</span><span class="t"><b style="font-weight:600">${t.ar}</b><br><span class="tiny en">${t.en}</span>${pracDone(t.k) ? `<span class="tiny"> · تدربت ${pracDone(t.k)} مرة</span>` : ""}</span>${ic("chev")}</a>`).join("")}</div>`).join("");
   app.innerHTML = topbar("التدريب") + `<div class="screen">
-   <div class="hero" style="--lvc:#0B1220"><div class="lbl"><span class="pill">12 مهمة</span><span>مثل الاختبار الحقيقي</span></div>
-    <h2 style="margin-top:14px;font-size:20px">تدرّب على كل مهمة وحدها، متى أردت</h2>
+   <div class="sec-h" style="margin-top:4px">المهارات الأربع من السهل إلى الصعب</div>
+   <p class="small muted" style="margin:-4px 2px 10px">كل مهارة ثلاث درجات. ${PASS}% في درجة تفتح التي بعدها.</p>
+   ${ladderGridHTML()}
+   <div class="hero" style="--lvc:#0B1220;margin-top:18px"><div class="lbl"><span class="pill">12 مهمة</span><span>مثل الاختبار الحقيقي</span></div>
+    <h2 style="margin-top:14px;font-size:20px">أو تدرّب على كل مهمة وحدها</h2>
     <div class="lbl" style="margin-top:6px">قبل أول تمرين في كل مهمة تقرأ بطاقتها: كيف تحلها، وكم دقيقة لكل خطوة.</div></div>
-   <a class="tile wide focus" href="#listen" style="--c:#12B76A;color:inherit;margin-top:12px"><span class="ib">${ic("vol")}</span><div class="t"><div style="font-weight:600">الاستماع: سهل ← متوسط ← صعب</div><span>${(() => { const b = ["easy", "mid", "hard"].map(l => (S.lsb || {})[l] || 0); return b.some(Boolean) ? `أفضل نتائجك: ${b.map(x => x + "%").join(" · ")}` : "42 تمريناً بأنواع اختبار 2026، تُصحَّح فوراً"; })()}</span></div>${ic("chev")}</a>
-   <a class="tile wide focus" href="#read" style="--c:#F79009;color:inherit;margin-top:10px"><span class="ib">${ic("book")}</span><div class="t"><div style="font-weight:600">القراءة: سهل ← متوسط ← صعب</div><span>${(() => { const b = ["easy", "mid", "hard"].map(l => (S.rdb || {})[l] || 0); return b.some(Boolean) ? `أفضل نتائجك: ${b.map(x => x + "%").join(" · ")}` : "24 نصاً وإكمال الكلمات، تُصحَّح فوراً مع شرح"; })()}</span></div>${ic("chev")}</a>
-   <a class="tile wide focus" href="#speak" style="--c:#7A5AF8;color:inherit;margin-top:10px"><span class="ib">${ic("mic")}</span><div class="t"><div style="font-weight:600">المحادثة: سهل ← متوسط ← صعب</div><span>${(() => { const b = ["easy", "mid", "hard"].map(l => (S.spb || {})[l] || 0); return b.some(Boolean) ? `أفضل نتائجك: ${b.map(x => x + "%").join(" · ")}` : "ترديد 36 جملة ومقابلة 18 سؤالاً، تُصحَّح بصوتك"; })()}</span></div>${ic("chev")}</a>
    ${groups}
    <a class="tile wide" href="#grammar" style="--c:#5B5BF6;color:inherit;margin-top:12px"><span class="ib">${ic("text")}</span><div class="t"><div style="font-weight:600">القواعد</div><span>31 قاعدة بتمارينها</span></div>${ic("chev")}</a></div>` + nav("practice");
 }
@@ -1384,6 +1395,7 @@ Object.assign(STEP, {
      <div class="row" style="justify-content:space-between;margin:6px 2px"><span class="tiny" id="wc">0 كلمة</span><span class="tiny">الهدف: ${s.minW}+ كلمة</span></div>
      <div class="links">${chips.map(c => `<button class="lk chipw en">${esc(c)}</button>`).join("")}</div>`;
     const ta = $("#wt"), wc = $("#wc");
+    if (s.tpl && !ta.value) ta.value = isE ? "Dear ___,\n\nI am writing to \n\nFirst, \n\nAlso, \n\nThank you for your help.\nBest regards,\n" : "In my opinion, \n\nFirst, \nFor example, \n\nI understand ___'s point, but \n\nFor these reasons, ";
     const count = () => { const n = (ta.value.trim().match(/\S+/g) || []).length; wc.textContent = n + " كلمة"; wc.style.color = n >= s.minW ? "var(--ok)" : ""; };
     ta.oninput = count;
     pb.querySelectorAll(".chipw").forEach(b => b.onclick = () => { const p = ta.selectionStart; ta.value = ta.value.slice(0, p) + (p && !/\s$/.test(ta.value.slice(0, p)) ? " " : "") + b.textContent + " " + ta.value.slice(p); ta.focus(); count(); });
@@ -1398,7 +1410,9 @@ Object.assign(STEP, {
       pb.innerHTML = `<div class="kicker">إجابتك</div><div class="card en" style="text-align:left;white-space:pre-wrap">${esc(text)}</div>
         <div id="ai-box">${canEval() ? `<button class="btn pri" id="eval">${ic("spark")} قيّمني ${localAI ? "بـ Qwen" : "بالمساعد"}</button>` : aiNote()}</div>
         <div class="sec-h">نموذج الإجابة من الكتاب</div><div class="card en" style="text-align:left;white-space:pre-wrap">${esc(e.model)}</div><div class="note">${fmt(e.why)}</div>`;
-      if ($("#eval")) $("#eval").onclick = () => evaluate(task, text, isE ? "email" : "discussion");
+      let wi = null;
+      if (P.kind === "writelad") { const a = autoWrite(text, isE, e, s.minW); wi = wlItem(a.score); $("#ai-box").insertAdjacentHTML("beforebegin", `<div class="card"><b>تقدير آلي تقريبي: ${a.score}%</b><ul class="lst small" style="margin:6px 0 0">${a.notes.map(n => `<li>${n}</li>`).join("")}</ul>${canEval() ? `<p class="tiny" style="margin-top:6px">تقييم ${localAI ? "Qwen" : "المساعد"} أدق، ويحلّ محل هذا التقدير.</p>` : ""}</div>`); }
+      if ($("#eval")) $("#eval").onclick = () => evaluate(task, text, isE ? "email" : "discussion", wi == null ? null : sc => wlItem(Math.round(sc * 20), wi));
       footContinue(pf);
     };
   },
@@ -1534,7 +1548,7 @@ function courseResultsHTML() {
   const exits = Object.entries(S.days).filter(([, v]) => v && v.exit != null).map(([n, v]) => [+n, v.exit]).sort((a, b) => pos(a[0]) - pos(b[0]));
   const ex = exits.length ? Math.round(exits.reduce((a, b) => a + b[1], 0) / exits.length) : null;
   const sp = (S.speed || []).slice(-1)[0];
-  return `<div class="sec-h">تقدّمك في الدورة</div>
+  return `<div class="sec-h">مستواك في كل مهارة</div>${ladderGridHTML()}<div class="sec-h">تقدّمك في الدورة</div>
    <div class="card"><div class="lvrow">${LEVELS.filter(l => !l.optional).map(l => { const c = (S.cert || {})[l.id], [a, b] = levelProgress(l); return `<button class="lvc ${c ? "ok" : ""}" style="--lvc:${l.color}" ${c ? `data-cert="${l.id}"` : `data-go="path/${l.id}"`}><b>${l.name}</b><span>${c ? `${ic("trophy")} ${c.s}%` : `${a}/${b}`}</span></button>`; }).join("")}</div>
     ${Object.keys(av).length ? `<div class="sec-h" style="margin-top:12px">متوسط تمارينك (آخر 6 في كل مهارة)</div>${Object.entries(SKN).filter(([k]) => av[k] != null).map(([k, n]) => `<div class="skb"><span>${n}</span><div class="sb"><i style="width:${av[k]}%;background:${av[k] >= 80 ? "var(--ok)" : av[k] >= 60 ? "var(--warm)" : "var(--bad)"}"></i></div><b>${av[k]}%</b></div>`).join("")}` : `<p class="tiny">حلّ تمارين الدروس لترى متوسط كل مهارة هنا.</p>`}
     <div class="stat3" style="margin-top:12px"><div><b>${ex ?? "—"}${ex != null ? "%" : ""}</b><span class="tiny">متوسط كويز الخروج</span></div><div><b>${cps.filter(c => cpPassed(c.id)).length}</b><span class="tiny">نقاط تفتيش اجتزتها</span></div><div><b>${sp ? sp.wpm : "—"}</b><span class="tiny">كلمة/دقيقة قراءة</span></div></div></div>
@@ -1639,6 +1653,64 @@ async function renderListen() {
    ${!lsOpen("mid") || !lsOpen("hard") ? `<button class="linkbtn small" id="lsskip" style="margin:10px auto;display:block">أعرف مستواي: افتح كل الدرجات</button>` : ""}</div>` + nav("practice");
   app.querySelectorAll("[data-lsgo]").forEach(b => b.onclick = () => startListen(b.dataset.lsgo, b.dataset.t));
   if ($("#lsskip")) $("#lsskip").onclick = () => { S.lsSkip = { mid: 1, hard: 1 }; save(); renderListen(); };
+}
+
+/* ---------------- writing ladder: Build a Sentence -> email -> academic discussion, easy -> mid -> hard ---------------- */
+const wrBest = lv => ((S.wrb || {})[lv]) || 0;
+const wrOpen = lv => lv === "easy" || (lv === "mid" ? wrBest("easy") >= PASS : wrBest("mid") >= PASS) || !!(S.wrSkip || {})[lv];
+const WRCFG = { easy: { bas: 0, mins: 12, minW: 50, tpl: 1 }, mid: { bas: 1, mins: 9, minW: 70, dmins: 12, dminW: 80 }, hard: { bas: 2, mins: 7, minW: 80, dmins: 10, dminW: 100 } };
+function wlUpdate() { const w = P.wsc || [], n = P.total + w.length; P.self = n ? Math.round((P.right * 100 + w.reduce((a, b) => a + b, 0)) / n) : null; }
+function wlItem(x, at) { P.wsc = P.wsc || []; if (at != null) P.wsc[at] = x; else P.wsc.push(x); wlUpdate(); return P.wsc.length - 1; }
+function autoWrite(text, isE, e, minW) {
+  const words = (text.match(/[A-Za-z']+/g) || []), wc = words.length, low = text.toLowerCase(), notes = []; let sc = Math.round(Math.min(1, wc / minW) * 40);
+  notes.push(wc >= minW ? `الطول جيد (${wc} كلمة).` : `الطول ${wc} كلمة، والمطلوب ${minW} على الأقل.`);
+  if (isE) {
+    const g = /^\s*(dear|hi|hello)\b/i.test(text), c = /(regards|sincerely|thank you|thanks|best wishes|best,)/i.test(text.slice(-120));
+    sc += (g ? 10 : 0) + (c ? 10 : 0); if (!g) notes.push("ابدأ بتحية مثل Dear Professor Adams,"); if (!c) notes.push("اختم بشكر وتوقيع مثل Best regards,");
+    const STOP = new Set("about would could should their there which where these those your with from that this have please".split(" "));
+    const cov = e.bullets.map(b => (b.toLowerCase().match(/[a-z]{5,}/g) || []).filter(w => !STOP.has(w))).map(ks => !ks.length || ks.some(k => low.includes(k.slice(0, 5))));
+    sc += Math.round(20 * cov.filter(Boolean).length / cov.length);
+    cov.forEach((ok, k) => { if (!ok) notes.push(`لم أجد النقطة: <span class="en">${esc(e.bullets[k])}</span>`); });
+  } else {
+    const nm = low.includes(e.s1.toLowerCase()) || low.includes(e.s2.toLowerCase()), op = /(i think|i believe|in my opinion|i agree|i disagree|in my view)/i.test(text), ex = /(for example|for instance|such as)/i.test(text), cn = /(however|because|therefore|although|also|first|second|finally)/i.test(text);
+    sc += (nm ? 10 : 0) + (op ? 10 : 0) + (ex ? 10 : 0) + (cn ? 10 : 0);
+    if (!op) notes.push("اذكر رأيك بوضوح: In my opinion, …"); if (!ex) notes.push("أضف مثالاً: For example, …"); if (!nm) notes.push(`اربط ردك بأحد الطالبين (${esc(e.s1)} أو ${esc(e.s2)}).`); if (!cn) notes.push("استخدم أدوات ربط مثل because و however.");
+  }
+  const sents = text.split(/(?<=[.!?])\s+|\n+/).map(x => x.trim()).filter(x => x.length > 3), good = sents.filter(x => /^[A-Z"']/.test(x)).length;
+  sc += sents.length ? Math.round(20 * good / sents.length) : 0; if (sents.length && good < sents.length) notes.push("ابدأ كل جملة بحرف كبير.");
+  return { score: Math.max(0, Math.min(100, sc)), notes };
+}
+function wrSteps(lv, type) {
+  const c = WRCFG[lv], out = [];
+  const it = [...D.prac.bas].sort((a, b) => a.ans.length - b.ans.length), third = Math.ceil(it.length / 3), band = it.slice(c.bas * third, (c.bas + 1) * third);
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const em = () => ({ t: "write", kind: "email", e: pick(D.prac.emails), mins: c.mins, minW: c.minW, tpl: c.tpl });
+  const di = () => ({ t: "write", kind: "disc", e: pick(D.prac.discussions), mins: c.dmins || 12, minW: c.dminW || 60, tpl: lv === "easy" ? 1 : 0 });
+  if (!type || type === "bas") shuffle(band).slice(0, type ? 10 : 6).forEach(x => out.push({ t: "bas2", x }));
+  if (!type || type === "email") out.push(em());
+  if ((!type && lv === "hard") || type === "disc") out.push(di());
+  return out;
+}
+function startWriteLad(lv, type) {
+  if (!wrOpen(lv)) return toast(`أكمل ${LVA[lv === "hard" ? "mid" : "easy"]} بنسبة ${PASS}% أولاً`);
+  probeLocalAI();
+  startPlayer({ kind: "writelad", pk: "writelad", lv, steps: [...wrSteps(lv, type), { t: "done", writelad: lv }], graded: true });
+}
+function renderWriteLad() {
+  const TY = { bas: ["ترتيب الجمل", "10 جمل"], email: ["الإيميل", "مهمة واحدة"], disc: ["النقاش الأكاديمي", "مهمة واحدة"] };
+  const card = lv => { const open = wrOpen(lv), b = wrBest(lv), c = WRCFG[lv];
+    return `<div class="lscard ${open ? "" : "locked"}" style="--lc:${LVC[lv]}"><div class="row" style="justify-content:space-between"><b>${open ? "" : ic("lock") + " "}${LVA[lv]}</b><span class="tiny">${b ? `أفضل نتيجة ${b}%${b >= PASS ? " ✓" : ""}` : open ? "لم تبدأ بعد" : `يُفتح بعد ${PASS}% في ${LVA[lv === "hard" ? "mid" : "easy"]}`}</span></div>
+     <p class="small muted" style="margin:6px 0 10px">${{ easy: `جمل قصيرة للترتيب، ثم إيميل بقالب جاهز تكمله (${c.mins} دقيقة، ${c.minW}+ كلمة).`, mid: `جمل أطول، ثم إيميل كامل في ${c.mins} دقائق (${c.minW}+ كلمة).`, hard: `جمل طويلة، ثم إيميل في ${c.mins} دقائق ونقاش أكاديمي في ${c.dmins} دقائق (${c.dminW}+ كلمة)، مثل الاختبار.` }[lv]}</p>
+     <button class="btn ${open ? "pri" : "sec"}" data-wrgo="${lv}" ${open ? "" : "disabled"}>${ic("play")} تمرين مختلط (${LVA[lv]})</button>
+     <div class="lsg">${Object.entries(TY).map(([t, [ar, u]]) => `<button data-wrgo="${lv}" data-t="${t}" ${open ? "" : "disabled"}><b>${ar}</b><span class="tiny">${u}</span></button>`).join("")}</div></div>`; };
+  app.innerHTML = topbar("الكتابة") + `<div class="screen"><a href="#practice" class="back">${ic("back")} التدريب</a>
+   <div class="hero" style="--lvc:#12B76A"><div class="lbl"><span class="pill">3 أنواع مثل اختبار 2026</span></div><h2 style="margin-top:12px">الكتابة من السهل إلى الصعب</h2>
+   <div class="lbl" style="margin-top:6px">ترتيب الجمل يُصحَّح فوراً. الإيميل والنقاش لهما تقدير آلي${localAI ? "، ويقيّمهما Qwen على جهازك بدقة أعلى" : ""}. ${PASS}% تفتح الدرجة التالية.</div></div>
+   ${["easy", "mid", "hard"].map(card).join("")}
+   ${!wrOpen("mid") || !wrOpen("hard") ? `<button class="linkbtn small" id="wrskip" style="margin:10px auto;display:block">أعرف مستواي: افتح كل الدرجات</button>` : ""}</div>` + nav("practice");
+  app.querySelectorAll("[data-wrgo]").forEach(b => b.onclick = () => startWriteLad(b.dataset.wrgo, b.dataset.t));
+  if ($("#wrskip")) $("#wrskip").onclick = () => { S.wrSkip = { mid: 1, hard: 1 }; save(); renderWriteLad(); };
+  probeLocalAI().then(() => { if (route === "write" && localAI && !/Qwen/.test(app.innerHTML)) renderWriteLad(); });
 }
 
 /* ---------------- speaking ladder: Listen & Repeat + Interview, easy -> mid -> hard (data/speaking.json) ---------------- */
